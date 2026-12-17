@@ -11,9 +11,9 @@ If $u^*$ is a minimizing front, then $H$ is also nonnegative.
 \end{lemma}
 -/
 
-import PinningAudit
-import Junction.LatticeHilbertQuadratic
-import PaperHessian
+import Pinning.PinningAudit
+import Pinning.LatticeHilbertQuadratic
+import Pinning.PaperHessian
 
-#check_certificate PinningNote.hessian_for_end_limits
-#check_certificate Junction.balanced_hessian_nonnegative_of_minimum
+#check_certificate Pinning.hessian_for_end_limits
+#check_certificate Pinning.Lattice.balanced_hessian_nonnegative_of_minimum

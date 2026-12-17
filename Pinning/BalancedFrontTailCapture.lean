@@ -1,11 +1,11 @@
-import BalancedCanonicalTailChart
+import Pinning.BalancedCanonicalTailChart
 
 set_option autoImplicit false
 noncomputable section
 open Filter
 open scoped Topology
-namespace PinningNote
-open Junction
+namespace Pinning
+open Pinning.Lattice
 
 theorem stationary_left_halfline {d : ℝ} {u : ℤ → ℝ}
     (hstat : ∀ k, lineResidual (1/2) d u k=0) (L : ℤ) :
@@ -136,4 +136,4 @@ theorem balanced_entire_two_tail_capture {d h : ℝ}
     · simp
     · simpa only [sub_add_eq_sub_sub] using stationary_right_complement_halfline hstat R
 
-end PinningNote
+end Pinning

@@ -1,9 +1,9 @@
-import Junction.OrderedBalancedMinimizer
-import Junction.BalancedRearrangement
-import Junction.BalancedUnrestricted
+import Pinning.OrderedBalancedMinimizer
+import Pinning.BalancedRearrangement
+import Pinning.BalancedUnrestricted
 
-open Filter Set Junction
-namespace PinningNote
+open Filter Set Pinning.Lattice
+namespace Pinning
 
 /-- Sequential attainment in the closed crossing class, written for the complemented profile. -/
 theorem normalized_minimizing_subsequence {d : ℝ} (hd : 0 ≤ d)
@@ -66,4 +66,4 @@ theorem normalized_minimum_unrestricted {d : ℝ} (hd : 0 ≤ d) {s : ℤ → �
   intro v hv hm hlv hrv hs
   exact ordered_balanced_real_action_minimum hd normalized hv hm hlv hrv hs
 
-end PinningNote
+end Pinning

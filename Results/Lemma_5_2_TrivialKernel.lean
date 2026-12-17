@@ -10,11 +10,11 @@ on this branch.
 \end{lemma}
 -/
 
-import PinningAudit
-import Junction.AnalyticImplicitBranch
-import Junction.NondegenerateLatticeBranch
-import PaperBranch
+import Pinning.PinningAudit
+import Pinning.AnalyticImplicitBranch
+import Pinning.NondegenerateLatticeBranch
+import Pinning.PaperBranch
 
-#check_certificate Junction.analytic_implicit_branch
-#check_certificate PinningNote.analytic_unique_branch
-#check_certificate Junction.relative_gradient_zero_of_stationary
+#check_certificate Pinning.Lattice.analytic_implicit_branch
+#check_certificate Pinning.analytic_unique_branch
+#check_certificate Pinning.Lattice.relative_gradient_zero_of_stationary

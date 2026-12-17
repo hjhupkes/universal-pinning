@@ -18,16 +18,16 @@ Its consecutive pairs are given by
 \end{lemma}
 -/
 
-import PinningAudit
-import ContRegimeI.Section2Parameters
-import Junction.PlanarStationaryIsolation
-import PaperDynamics
-import PinningNoteSpatial
+import Pinning.PinningAudit
+import Pinning.Section2Parameters
+import Pinning.PlanarStationaryIsolation
+import Pinning.PaperDynamics
+import Pinning.PinningNoteSpatial
 
-#check_certificate PinningNote.orbit_unique
-#check_certificate PinningNote.curve_iterates_limit
-#check_certificate PinningNote.curve_intersection_dynamics
-#check_certificate PinningNote.stationary_spatial_note_encoding
-#check_certificate Junction.stationary_two_coordinate_unique
-#check_certificate PinningNote.balanced_characteristic_roots
-#check_certificate ContRegimeI.Section2.paper_step
+#check_certificate Pinning.orbit_unique
+#check_certificate Pinning.curve_iterates_limit
+#check_certificate Pinning.curve_intersection_dynamics
+#check_certificate Pinning.stationary_spatial_note_encoding
+#check_certificate Pinning.Lattice.stationary_two_coordinate_unique
+#check_certificate Pinning.balanced_characteristic_roots
+#check_certificate Pinning.Series.Section2.paper_step

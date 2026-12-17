@@ -1,14 +1,14 @@
-import Junction.IsolatedBalancedPersistence
-import Junction.PlanarStationaryIsolation
-import Junction.HomogeneousLowerEdge
-import Junction.BalancedTwoTailCapture
+import Pinning.IsolatedBalancedPersistence
+import Pinning.PlanarStationaryIsolation
+import Pinning.HomogeneousLowerEdge
+import Pinning.BalancedTwoTailCapture
 
 set_option autoImplicit false
 noncomputable section
 open Filter
 open scoped Topology
-namespace PinningNote
-open Junction
+namespace Pinning
+open Pinning.Lattice
 
 /-- The literal increasing-front convention of the working note. -/
 def IncreasingFront (a d : ℝ) (w : ℤ → ℝ) : Prop :=
@@ -259,4 +259,4 @@ theorem homogeneous_pinning_from_note_isolation {d : ℝ} (hd : 0 < d)
 #print axioms note_isolation_from_planar_input
 #print axioms pinning_interval_of_minimizer_isolation
 #print axioms homogeneous_pinning_from_note_isolation
-end PinningNote
+end Pinning

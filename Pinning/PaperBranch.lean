@@ -1,7 +1,7 @@
-import Junction.NondegenerateLatticeBranch
+import Pinning.NondegenerateLatticeBranch
 
-open Junction
-namespace PinningNote
+open Pinning.Lattice
+namespace Pinning
 noncomputable section
 
 /-- All solutions in a neighborhood of the nondegenerate balanced profile lie on the branch. -/
@@ -34,4 +34,4 @@ theorem analytic_unique_branch {d : ℝ} (hd : 0 < d) {s : ℤ → ℝ}
   rw [hzero] at heq hunique
   exact ⟨v,hva,hv0,heq,hunique⟩
 end
-end PinningNote
+end Pinning

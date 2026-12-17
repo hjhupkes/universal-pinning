@@ -18,7 +18,7 @@ Then, with $K=R-L+1$,
 \end{lemma}
 -/
 
-import PinningAudit
-import PaperCharts
+import Pinning.PinningAudit
+import Pinning.PaperCharts
 
-#check_certificate PinningNote.arbitrary_tail_cutoffs
+#check_certificate Pinning.arbitrary_tail_cutoffs

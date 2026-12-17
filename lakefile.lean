@@ -8,31 +8,7 @@ require mathlib from git
   "9d581dfff2e41de989072ea63abf3daf69311520"
 
 lean_lib Pinning where
-  srcDir := "Pinning"
-  globs := #[`Junction.+,
-    `ContRegimeI.+,
-    `AnalyticCurveCharts,
-    `BalancedCanonicalTailChart,
-    `BalancedCoreCurveCapture,
-    `BalancedEntireSeparatrices,
-    `BalancedFrontTailCapture,
-    `BalancedMinimizerIsolation,
-    `BalancedPinning,
-    `BalancedSeparatrixNoncoincidence,
-    `BalancedTailIdentification,
-    `PaperBranch,
-    `PaperCharts,
-    `PaperDynamics,
-    `PaperHessian,
-    `PaperPersistence,
-    `PaperReduction,
-    `PaperVariational,
-    `PinningNoteSpatial,
-    `PinningNoteUshikiPathway,
-    `PinningNoteVariational,
-    `RadoRemovability,
-    `ReciprocalTransition,
-    `PinningAudit]
+  globs := #[`Pinning.+]
 
 @[default_target]
 lean_lib Results

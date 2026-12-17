@@ -1,7 +1,7 @@
-import PinningNoteSpatial
+import Pinning.PinningNoteSpatial
 
-open Junction Filter
-namespace PinningNote
+open Pinning.Lattice Filter
+namespace Pinning
 
 /-- Two full orbits of an injective map that meet at index zero agree at every index. -/
 theorem orbit_unique {X : Type*} {F : X → X} (hinj : Function.Injective F)
@@ -82,4 +82,4 @@ theorem curve_intersection_dynamics {ρ d : ℝ} (hρ : 0 < ρ) (hr : ρ < 1) (h
   · simpa [p,Function.comp_def,hs0] using hc.snd.continuousAt.tendsto.comp (decayZ s)
   · intro v hv; funext i; exact congrArg Prod.snd (hv.2.2.2 i).1
 
-end PinningNote
+end Pinning

@@ -10,7 +10,7 @@ Definition~\ref{def:stationary-isolation}.
 \end{proposition}
 -/
 
-import PinningAudit
-import BalancedPinning
+import Pinning.PinningAudit
+import Pinning.BalancedPinning
 
-#check_certificate PinningNote.balanced_front_stationary_isolated
+#check_certificate Pinning.balanced_front_stationary_isolated

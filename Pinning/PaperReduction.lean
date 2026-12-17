@@ -1,8 +1,8 @@
-import Junction.ScalarReducedAction
-import PaperPersistence
+import Pinning.ScalarReducedAction
+import Pinning.PaperPersistence
 
-open Filter Junction
-namespace PinningNote
+open Filter Pinning.Lattice
+namespace Pinning
 noncomputable section
 
 /-- Differentiate the rank-one range equation along its analytic graph at balance. -/
@@ -56,4 +56,4 @@ theorem reduced_minimum_in_ball {g : ℝ × ℝ → ℝ} {w : ℝ × ℝ → Lat
     (max_lt ( (abs_lt.mpr hsi).trans hrR) (hlt.trans_le (min_le_left _ _)))
 
 end
-end PinningNote
+end Pinning

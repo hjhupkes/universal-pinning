@@ -4,7 +4,7 @@
     "statement_sha256": "1644e87e3125a97542255e5106abf0f52ee3a262999877a9c19e5d4cd03f9761",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.homogeneous_pinning_all_diffusions"
+      "Pinning.homogeneous_pinning_all_diffusions"
     ],
     "file": "Results/Theorem_1_1_PositivePinningWidth.lean"
   },
@@ -13,7 +13,7 @@
     "statement_sha256": "e241e0f6951bc68c8fbef4a1ddba291e841f35f792c1cb33ad356934070502a0",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.exists_increasing_action_minimizer"
+      "Pinning.exists_increasing_action_minimizer"
     ],
     "file": "Results/Proposition_2_1_ABalancedMinimum.lean"
   },
@@ -22,7 +22,7 @@
     "statement_sha256": "d3cbcf530efa171f87aab1951b9f2329ffd673f3384b9833a01d343e76dcbe23",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.balanced_front_stationary_isolated"
+      "Pinning.balanced_front_stationary_isolated"
     ],
     "file": "Results/Proposition_2_3_BalancedStationaryIsolation.lean"
   },
@@ -31,7 +31,7 @@
     "statement_sha256": "a567d76ce3e5fb847e170aaf666d4a71ef96a9ec46ebec85dd797b18f5ddfba5",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.persistence_from_note_hypotheses"
+      "Pinning.persistence_from_note_hypotheses"
     ],
     "file": "Results/Proposition_2_4_PersistenceOfAnIsolatedMinimum.lean"
   },
@@ -40,9 +40,9 @@
     "statement_sha256": "158e4722f0d2c766c6bdd05215b5078bcf78ac5ba3d5eb56fd3bf8faf2f21217",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.normalized_minimizing_subsequence",
-      "PinningNote.action_complement",
-      "Junction.finite_ordered_balanced_action_end_states"
+      "Pinning.normalized_minimizing_subsequence",
+      "Pinning.action_complement",
+      "Pinning.Lattice.finite_ordered_balanced_action_end_states"
     ],
     "file": "Results/Lemma_3_1_AttainmentOfTheNormalizedMinimum.lean"
   },
@@ -51,14 +51,14 @@
     "statement_sha256": "149cd0e7114e6da9be62ece213e3687dc79a0e99268b92a7713778eefa88cca0",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.sorted_segment",
-      "Junction.finite_balanced_segment_bound",
-      "Junction.finite_balanced_profile_action",
-      "Junction.finite_balanced_profile_range",
-      "Junction.finite_balanced_profile_antitone",
-      "Junction.finite_balanced_profile_end_states",
-      "Junction.balanced_connection_crossing",
-      "Junction.balanced_action_integer_translate"
+      "Pinning.sorted_segment",
+      "Pinning.Lattice.finite_balanced_segment_bound",
+      "Pinning.Lattice.finite_balanced_profile_action",
+      "Pinning.Lattice.finite_balanced_profile_range",
+      "Pinning.Lattice.finite_balanced_profile_antitone",
+      "Pinning.Lattice.finite_balanced_profile_end_states",
+      "Pinning.Lattice.balanced_connection_crossing",
+      "Pinning.Lattice.balanced_action_integer_translate"
     ],
     "file": "Results/Lemma_3_3_EnergyBoundsForTheSortedCompetitor.lean"
   },
@@ -67,10 +67,10 @@
     "statement_sha256": "dc979b2eacdff52b1faa29df132017e41354d90197c11ecad6901251c9d07cf8",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.normalized_minimum_unrestricted",
-      "Junction.ordered_balanced_real_action_minimum",
-      "Junction.ordered_balanced_minimum_unrestricted",
-      "PinningNote.action_complement"
+      "Pinning.normalized_minimum_unrestricted",
+      "Pinning.Lattice.ordered_balanced_real_action_minimum",
+      "Pinning.Lattice.ordered_balanced_minimum_unrestricted",
+      "Pinning.action_complement"
     ],
     "file": "Results/Lemma_3_4_TheUnrestrictedMinimum.lean"
   },
@@ -79,13 +79,13 @@
     "statement_sha256": "47ae6b34b3bf9b6cdbc4dba7ee562e987f4c39e72e18caa6d3a957e9eaef8149",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.orbit_unique",
-      "PinningNote.curve_iterates_limit",
-      "PinningNote.curve_intersection_dynamics",
-      "PinningNote.stationary_spatial_note_encoding",
-      "Junction.stationary_two_coordinate_unique",
-      "PinningNote.balanced_characteristic_roots",
-      "ContRegimeI.Section2.paper_step"
+      "Pinning.orbit_unique",
+      "Pinning.curve_iterates_limit",
+      "Pinning.curve_intersection_dynamics",
+      "Pinning.stationary_spatial_note_encoding",
+      "Pinning.Lattice.stationary_two_coordinate_unique",
+      "Pinning.balanced_characteristic_roots",
+      "Pinning.Series.Section2.paper_step"
     ],
     "file": "Results/Lemma_4_1_DynamicsOnTheStableAndUnstableCurves.lean"
   },
@@ -94,19 +94,19 @@
     "statement_sha256": "7a5950eb7615a6906d0bd47bb45278320fb62d2a7a25f5a3dbdbe6be1522b828",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.canonical_q_entire",
-      "PinningNote.canonical_q_zero",
-      "PinningNote.canonical_q_deriv_zero",
-      "PinningNote.canonical_q_real",
-      "PinningNote.canonical_q_recurrence",
-      "PinningNote.stable_one_equivariance",
-      "PinningNote.unstable_zero_equivariance",
-      "PinningNote.separatrix_endpoints",
-      "PinningNote.stable_one_injective",
-      "PinningNote.unstable_zero_injective",
-      "PinningNote.stable_one_immersion",
-      "PinningNote.unstable_zero_immersion",
-      "PinningNote.separatrix_opposite_endpoints"
+      "Pinning.canonical_q_entire",
+      "Pinning.canonical_q_zero",
+      "Pinning.canonical_q_deriv_zero",
+      "Pinning.canonical_q_real",
+      "Pinning.canonical_q_recurrence",
+      "Pinning.stable_one_equivariance",
+      "Pinning.unstable_zero_equivariance",
+      "Pinning.separatrix_endpoints",
+      "Pinning.stable_one_injective",
+      "Pinning.unstable_zero_injective",
+      "Pinning.stable_one_immersion",
+      "Pinning.unstable_zero_immersion",
+      "Pinning.separatrix_opposite_endpoints"
     ],
     "file": "Results/Lemma_4_2_EntireParametrizations.lean"
   },
@@ -115,16 +115,16 @@
     "statement_sha256": "87bc7e46d4aa6c87b7576371d47cd30ad917aa0c57461eed7e57f9023de4744f",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.curve_overlap_domain_open",
-      "PinningNote.curve_overlap_excludes_zero",
-      "PinningNote.curve_overlap_transition_nonzero",
-      "PinningNote.curve_overlap_transition_graph",
-      "PinningNote.curve_overlap_transition_analytic",
-      "PinningNote.transition_unique",
-      "PinningNote.curve_overlap_domain_scaling",
-      "PinningNote.transition_scaling",
-      "PinningNote.curve_germ_relation_closed",
-      "PinningNote.transition_escape_of_closed_graph"
+      "Pinning.curve_overlap_domain_open",
+      "Pinning.curve_overlap_excludes_zero",
+      "Pinning.curve_overlap_transition_nonzero",
+      "Pinning.curve_overlap_transition_graph",
+      "Pinning.curve_overlap_transition_analytic",
+      "Pinning.transition_unique",
+      "Pinning.curve_overlap_domain_scaling",
+      "Pinning.transition_scaling",
+      "Pinning.curve_germ_relation_closed",
+      "Pinning.transition_escape_of_closed_graph"
     ],
     "file": "Results/Lemma_4_3_LocalCoincidence.lean"
   },
@@ -133,7 +133,7 @@
     "statement_sha256": "49f423271ca9a33133f03c1cdd064a34320840c38321aaa85b819deae04eaa7b",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.balanced_separatrices_no_common_germ"
+      "Pinning.balanced_separatrices_no_common_germ"
     ],
     "file": "Results/Lemma_4_4_BalancedNoCoincidence.lean"
   },
@@ -142,11 +142,11 @@
     "statement_sha256": "0dee9701496b0638e0eaa02e53693f8fdcddb05345afa4f29aa6ac020ef94632",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.local_tail_existence_uniqueness",
-      "PinningNote.canonical_real_q_recurrence",
-      "PinningNote.canonical_q_real_derivative_zero",
-      "PinningNote.canonical_real_q_zero",
-      "PinningNote.canonical_real_rho_bounds"
+      "Pinning.local_tail_existence_uniqueness",
+      "Pinning.canonical_real_q_recurrence",
+      "Pinning.canonical_q_real_derivative_zero",
+      "Pinning.canonical_real_q_zero",
+      "Pinning.canonical_real_rho_bounds"
     ],
     "file": "Results/Lemma_4_5_LocalUnstableManifoldAtTheOrigin.lean"
   },
@@ -155,7 +155,7 @@
     "statement_sha256": "af04b328fb6d556cafd211754b05931a74d5260f648eea18d52c3a1609049e00",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.arbitrary_tail_cutoffs"
+      "Pinning.arbitrary_tail_cutoffs"
     ],
     "file": "Results/Lemma_4_6_StationaryFrontsAsIntersections.lean"
   },
@@ -164,7 +164,7 @@
     "statement_sha256": "0924e33d6715d009456926963e79176394f0d4dea863f2b39c0a663085672dd5",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.accumulating_stationary_germ"
+      "Pinning.accumulating_stationary_germ"
     ],
     "file": "Results/Lemma_4_7_AccumulationImpliesLocalCoincidence.lean"
   },
@@ -173,8 +173,8 @@
     "statement_sha256": "0c109a95356d8a2fdb881264b037699dd4b70f00031d34acd759ad99b46fcfbe",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.hessian_for_end_limits",
-      "Junction.balanced_hessian_nonnegative_of_minimum"
+      "Pinning.hessian_for_end_limits",
+      "Pinning.Lattice.balanced_hessian_nonnegative_of_minimum"
     ],
     "file": "Results/Lemma_5_1_TheHessianAtBalance.lean"
   },
@@ -183,9 +183,9 @@
     "statement_sha256": "349d9e2c9a02eddad43b830fcd5c9ae6c8067c1d44ee14d5f34f2552adbf9e9d",
     "status": "checked declarations",
     "declarations": [
-      "Junction.analytic_implicit_branch",
-      "PinningNote.analytic_unique_branch",
-      "Junction.relative_gradient_zero_of_stationary"
+      "Pinning.Lattice.analytic_implicit_branch",
+      "Pinning.analytic_unique_branch",
+      "Pinning.Lattice.relative_gradient_zero_of_stationary"
     ],
     "file": "Results/Lemma_5_2_TrivialKernel.lean"
   },
@@ -194,12 +194,12 @@
     "statement_sha256": "a1209619ac1f22dcaf2cd0ede7e71744fdc42e8589254f78715165e90c62f864",
     "status": "checked declarations",
     "declarations": [
-      "Junction.balanced_projected_analytic_reduction",
-      "Junction.balanced_scalar_analytic_reduction",
-      "Junction.scalar_relative_action_analytic",
-      "Junction.reduced_relative_action_derivative",
-      "Junction.balanced_relative_action_minimum",
-      "PinningNote.reduced_derivatives_at_balance"
+      "Pinning.Lattice.balanced_projected_analytic_reduction",
+      "Pinning.Lattice.balanced_scalar_analytic_reduction",
+      "Pinning.Lattice.scalar_relative_action_analytic",
+      "Pinning.Lattice.reduced_relative_action_derivative",
+      "Pinning.Lattice.balanced_relative_action_minimum",
+      "Pinning.reduced_derivatives_at_balance"
     ],
     "file": "Results/Lemma_5_3_LyapunovSchmidtReduction.lean"
   },
@@ -208,8 +208,8 @@
     "statement_sha256": "bb14ce0d6e105d71c2229bbcc9aafc9a9036302dc1c0ee73e23bdee502c5fab0",
     "status": "checked declarations",
     "declarations": [
-      "Junction.scalar_relative_action_nonconstant_of_isolation",
-      "PinningNote.reduced_minimum_in_ball"
+      "Pinning.Lattice.scalar_relative_action_nonconstant_of_isolation",
+      "Pinning.reduced_minimum_in_ball"
     ],
     "file": "Results/Lemma_5_4_SolvingTheReducedEquation.lean"
   },
@@ -218,7 +218,7 @@
     "statement_sha256": "43de7d8eaedc913f5b355dd4d56a252a0873b2f6aa2f2220705828f8cb7af094",
     "status": "checked declarations",
     "declarations": [
-      "PinningNote.nearby_increasing_front"
+      "Pinning.nearby_increasing_front"
     ],
     "file": "Results/Lemma_5_5_StrictIncreaseOfNearbySolutions.lean"
   },

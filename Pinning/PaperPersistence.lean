@@ -1,8 +1,8 @@
-import Junction.NearbyStationaryFront
-import Junction.ScalarMinimumPersistence
+import Pinning.NearbyStationaryFront
+import Pinning.ScalarMinimumPersistence
 
-namespace PinningNote
-open Junction
+namespace Pinning
+open Pinning.Lattice
 noncomputable section
 
 theorem interval_minimum_interior {f : ℝ → ℝ} {r : ℝ}
@@ -199,4 +199,4 @@ theorem nearby_increasing_front {d : ℝ} (hd : 0 < d) {s : ℤ → ℝ} (hs : S
     constructor <;> linarith [H.1,H.2]
 
 end
-end PinningNote
+end Pinning

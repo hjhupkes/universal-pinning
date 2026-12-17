@@ -9,7 +9,7 @@ strictly increasing.
 \end{proposition}
 -/
 
-import PinningAudit
-import PinningNoteVariational
+import Pinning.PinningAudit
+import Pinning.PinningNoteVariational
 
-#check_certificate PinningNote.exists_increasing_action_minimizer
+#check_certificate Pinning.exists_increasing_action_minimizer

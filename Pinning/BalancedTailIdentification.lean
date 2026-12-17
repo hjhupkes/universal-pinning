@@ -1,4 +1,4 @@
-import PinningNoteVariational
+import Pinning.PinningNoteVariational
 import Mathlib.Data.Finset.Max
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -7,8 +7,8 @@ set_option autoImplicit false
 noncomputable section
 open Filter
 open scoped Topology
-namespace PinningNote
-open Junction
+namespace Pinning
+open Pinning.Lattice
 
 /-- A decaying sequence with one positive value attains a positive maximum. -/
 theorem positive_decaying_nat_argmax {w : ℕ → ℝ}
@@ -191,4 +191,4 @@ theorem stationary_tail_parameterization {q : ℝ → ℝ} {d ρ : ℝ}
   filter_upwards [he] with α hα
   exact ⟨hα.1,fun u hu hul hu0 hustat n => congrFun (hα.2.2.2.2.2 u hu hul hu0 hustat) n⟩
 
-end PinningNote
+end Pinning

@@ -19,16 +19,16 @@ In particular,
 \end{lemma}
 -/
 
-import PinningAudit
-import ReciprocalTransition
+import Pinning.PinningAudit
+import Pinning.ReciprocalTransition
 
-#check_certificate PinningNote.curve_overlap_domain_open
-#check_certificate PinningNote.curve_overlap_excludes_zero
-#check_certificate PinningNote.curve_overlap_transition_nonzero
-#check_certificate PinningNote.curve_overlap_transition_graph
-#check_certificate PinningNote.curve_overlap_transition_analytic
-#check_certificate PinningNote.transition_unique
-#check_certificate PinningNote.curve_overlap_domain_scaling
-#check_certificate PinningNote.transition_scaling
-#check_certificate PinningNote.curve_germ_relation_closed
-#check_certificate PinningNote.transition_escape_of_closed_graph
+#check_certificate Pinning.curve_overlap_domain_open
+#check_certificate Pinning.curve_overlap_excludes_zero
+#check_certificate Pinning.curve_overlap_transition_nonzero
+#check_certificate Pinning.curve_overlap_transition_graph
+#check_certificate Pinning.curve_overlap_transition_analytic
+#check_certificate Pinning.transition_unique
+#check_certificate Pinning.curve_overlap_domain_scaling
+#check_certificate Pinning.transition_scaling
+#check_certificate Pinning.curve_germ_relation_closed
+#check_certificate Pinning.transition_escape_of_closed_graph

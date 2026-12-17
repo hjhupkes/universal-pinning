@@ -1,8 +1,8 @@
-import Junction.BalancedOrthogonalInverse
-import Junction.LatticeHilbertQuadratic
+import Pinning.BalancedOrthogonalInverse
+import Pinning.LatticeHilbertQuadratic
 
-namespace PinningNote
-open Junction Filter
+namespace Pinning
+open Pinning.Lattice Filter
 noncomputable section
 
 /-- The diagonal correction is bounded and tends to zero at both ends, even for
@@ -10,14 +10,14 @@ profiles outside the unit interval or with infinite action. -/
 theorem hessian_coefficient_decay {u : ℤ → ℝ}
     (hl : Tendsto u atBot (nhds 0)) (hr : Tendsto u atTop (nhds 1)) :
     Tendsto (balancedPerturbationCoefficient u) cofinite (nhds 0) := by
-  let f := fun x : ℝ => -Junction.f' (1/2) x - 1/2
-  have hc : Continuous f := by unfold f Junction.f'; fun_prop
+  let f := fun x : ℝ => -Pinning.Lattice.f' (1/2) x - 1/2
+  have hc : Continuous f := by unfold f Pinning.Lattice.f'; fun_prop
   change Tendsto (f ∘ u) cofinite (nhds 0)
   rw [Int.cofinite_eq, tendsto_sup]
   constructor
-  · rw [← show f 0 = 0 by norm_num [f,Junction.f']]
+  · rw [← show f 0 = 0 by norm_num [f,Pinning.Lattice.f']]
     exact hc.continuousAt.tendsto.comp hl
-  · rw [← show f 1 = 0 by norm_num [f,Junction.f']]
+  · rw [← show f 1 = 0 by norm_num [f,Pinning.Lattice.f']]
     exact hc.continuousAt.tendsto.comp hr
 
 theorem hessian_bounded_diagonal {u : ℤ → ℝ}
@@ -97,4 +97,4 @@ theorem hessian_for_end_limits {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
   exact ⟨r,Subtype.ext (Subtype.ext (funext fun k => (h k).symm))⟩
 
 end
-end PinningNote
+end Pinning

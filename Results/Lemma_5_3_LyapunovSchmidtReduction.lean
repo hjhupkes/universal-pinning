@@ -24,17 +24,17 @@ taking $w=w(s,\alpha)$ with $G(s,\alpha)=0$.
 \end{lemma}
 -/
 
-import PinningAudit
-import Junction.ProjectedLatticeReduction
-import Junction.ReducedActionLifting
-import Junction.RelativeActionMinimum
-import Junction.ScalarKernelReduction
-import Junction.ScalarReducedAction
-import PaperReduction
+import Pinning.PinningAudit
+import Pinning.ProjectedLatticeReduction
+import Pinning.ReducedActionLifting
+import Pinning.RelativeActionMinimum
+import Pinning.ScalarKernelReduction
+import Pinning.ScalarReducedAction
+import Pinning.PaperReduction
 
-#check_certificate Junction.balanced_projected_analytic_reduction
-#check_certificate Junction.balanced_scalar_analytic_reduction
-#check_certificate Junction.scalar_relative_action_analytic
-#check_certificate Junction.reduced_relative_action_derivative
-#check_certificate Junction.balanced_relative_action_minimum
-#check_certificate PinningNote.reduced_derivatives_at_balance
+#check_certificate Pinning.Lattice.balanced_projected_analytic_reduction
+#check_certificate Pinning.Lattice.balanced_scalar_analytic_reduction
+#check_certificate Pinning.Lattice.scalar_relative_action_analytic
+#check_certificate Pinning.Lattice.reduced_relative_action_derivative
+#check_certificate Pinning.Lattice.balanced_relative_action_minimum
+#check_certificate Pinning.reduced_derivatives_at_balance

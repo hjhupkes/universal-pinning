@@ -1,12 +1,12 @@
-import BalancedMinimizerIsolation
-import BalancedFrontTailCapture
+import Pinning.BalancedMinimizerIsolation
+import Pinning.BalancedFrontTailCapture
 
 set_option autoImplicit false
 noncomputable section
 open Complex Filter
 open scoped Topology
-namespace PinningNote
-open Junction
+namespace Pinning
+open Pinning.Lattice
 
 def complexSequencePair (u : ℤ → ℝ) (j : ℤ) : ℂ × ℂ :=
   ((u j:ℂ),(u (j+1):ℂ))
@@ -122,4 +122,4 @@ theorem balanced_core_curve_capture {d h : ℝ} (hd : 0 < d) (hh : 0 < h)
     HasStationaryCurveCapture d w (stableOne h) (unstableZero h) :=
   balanced_core_curve_capture_from_ends hd hh hscale hw.2.2.2.1 hw.2.2.2.2
 
-end PinningNote
+end Pinning

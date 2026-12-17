@@ -8,13 +8,13 @@ $\mathcal E_d(u^*)\leq\mathcal E_d(v)$ for every $v\in\mathcal A_d$.
 \end{lemma}
 -/
 
-import PinningAudit
-import Junction.BalancedUnrestricted
-import Junction.OrderedBalancedMinimizer
-import PaperVariational
-import PinningNoteVariational
+import Pinning.PinningAudit
+import Pinning.BalancedUnrestricted
+import Pinning.OrderedBalancedMinimizer
+import Pinning.PaperVariational
+import Pinning.PinningNoteVariational
 
-#check_certificate PinningNote.normalized_minimum_unrestricted
-#check_certificate Junction.ordered_balanced_real_action_minimum
-#check_certificate Junction.ordered_balanced_minimum_unrestricted
-#check_certificate PinningNote.action_complement
+#check_certificate Pinning.normalized_minimum_unrestricted
+#check_certificate Pinning.Lattice.ordered_balanced_real_action_minimum
+#check_certificate Pinning.Lattice.ordered_balanced_minimum_unrestricted
+#check_certificate Pinning.action_complement

@@ -1,12 +1,12 @@
-import BalancedEntireSeparatrices
-import BalancedTailIdentification
+import Pinning.BalancedEntireSeparatrices
+import Pinning.BalancedTailIdentification
 
 set_option autoImplicit false
 noncomputable section
 open Filter Complex
 open scoped Topology
-namespace PinningNote
-open Junction ContRegimeI.Section2
+namespace Pinning
+open Pinning.Lattice Pinning.Series.Section2
 
 def canonicalRealQ (h x : ℝ) : ℝ := (canonicalQ h (x:ℂ)).re
 
@@ -69,4 +69,4 @@ theorem canonical_real_tail_chart {d h : ℝ} (hd : 0 ≤ d) (hh : 0 < h)
   · exact canonical_real_q_zero hh
   · exact canonical_real_q_recurrence hh hscale
 
-end PinningNote
+end Pinning

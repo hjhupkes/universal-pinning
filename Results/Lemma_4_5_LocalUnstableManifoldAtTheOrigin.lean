@@ -15,13 +15,13 @@ and $v_i\to0$ as $i\to-\infty$. It is given by
 \end{lemma}
 -/
 
-import PinningAudit
-import BalancedCanonicalTailChart
-import BalancedEntireSeparatrices
-import BalancedTailIdentification
+import Pinning.PinningAudit
+import Pinning.BalancedCanonicalTailChart
+import Pinning.BalancedEntireSeparatrices
+import Pinning.BalancedTailIdentification
 
-#check_certificate PinningNote.local_tail_existence_uniqueness
-#check_certificate PinningNote.canonical_real_q_recurrence
-#check_certificate PinningNote.canonical_q_real_derivative_zero
-#check_certificate PinningNote.canonical_real_q_zero
-#check_certificate PinningNote.canonical_real_rho_bounds
+#check_certificate Pinning.local_tail_existence_uniqueness
+#check_certificate Pinning.canonical_real_q_recurrence
+#check_certificate Pinning.canonical_q_real_derivative_zero
+#check_certificate Pinning.canonical_real_q_zero
+#check_certificate Pinning.canonical_real_rho_bounds

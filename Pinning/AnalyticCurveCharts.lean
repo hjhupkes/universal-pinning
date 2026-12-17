@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set Metric
 open scoped Topology
-namespace PinningNote
+namespace Pinning
 
 /-- A regular scalar projection gives a single analytic candidate for every
 nearby matching pair of two parametrized plane curves. -/
@@ -74,4 +74,4 @@ theorem immersed_analytic_curve_local_chart
   rw [(π.hasFDerivAt.comp_hasDerivAt w hderiv).deriv]
   exact hπ
 
-end PinningNote
+end Pinning

@@ -17,19 +17,19 @@ $(0,0)\notin S(\C)$ and $(1,1)\notin T(\C)$.
 \end{lemma}
 -/
 
-import PinningAudit
-import BalancedEntireSeparatrices
+import Pinning.PinningAudit
+import Pinning.BalancedEntireSeparatrices
 
-#check_certificate PinningNote.canonical_q_entire
-#check_certificate PinningNote.canonical_q_zero
-#check_certificate PinningNote.canonical_q_deriv_zero
-#check_certificate PinningNote.canonical_q_real
-#check_certificate PinningNote.canonical_q_recurrence
-#check_certificate PinningNote.stable_one_equivariance
-#check_certificate PinningNote.unstable_zero_equivariance
-#check_certificate PinningNote.separatrix_endpoints
-#check_certificate PinningNote.stable_one_injective
-#check_certificate PinningNote.unstable_zero_injective
-#check_certificate PinningNote.stable_one_immersion
-#check_certificate PinningNote.unstable_zero_immersion
-#check_certificate PinningNote.separatrix_opposite_endpoints
+#check_certificate Pinning.canonical_q_entire
+#check_certificate Pinning.canonical_q_zero
+#check_certificate Pinning.canonical_q_deriv_zero
+#check_certificate Pinning.canonical_q_real
+#check_certificate Pinning.canonical_q_recurrence
+#check_certificate Pinning.stable_one_equivariance
+#check_certificate Pinning.unstable_zero_equivariance
+#check_certificate Pinning.separatrix_endpoints
+#check_certificate Pinning.stable_one_injective
+#check_certificate Pinning.unstable_zero_injective
+#check_certificate Pinning.stable_one_immersion
+#check_certificate Pinning.unstable_zero_immersion
+#check_certificate Pinning.separatrix_opposite_endpoints

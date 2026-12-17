@@ -1,4 +1,4 @@
-import PinningNoteSpatial
+import Pinning.PinningNoteSpatial
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open Complex Filter
 open scoped Topology
-namespace PinningNote
+namespace Pinning
 
 /-- The balanced multiplier removes the need to classify all univalent
 entire functions: differentiability at the origin suffices. -/
@@ -81,4 +81,4 @@ theorem analytic_reciprocal_overlap_impossible
   rw [← hlin z]
   exact hmatch z (by rw [hlin z]; exact mul_ne_zero hc hz)
 
-end PinningNote
+end Pinning

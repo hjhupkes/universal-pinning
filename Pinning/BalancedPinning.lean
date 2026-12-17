@@ -1,12 +1,12 @@
-import BalancedCoreCurveCapture
-import BalancedSeparatrixNoncoincidence
+import Pinning.BalancedCoreCurveCapture
+import Pinning.BalancedSeparatrixNoncoincidence
 
 set_option autoImplicit false
 noncomputable section
 open Complex Filter Set
 open scoped Topology
-namespace PinningNote
-open Junction
+namespace Pinning
+open Pinning.Lattice
 
 /-- Isolation for actual increasing balanced fronts, with no geometric input. -/
 theorem balanced_front_stationary_isolated {d : ℝ} (hd : 0 < d)
@@ -34,4 +34,4 @@ theorem homogeneous_pinning_all_diffusions {d : ℝ} (hd : 0 < d) :
   exact homogeneous_pinning_from_note_isolation hd
     (fun _ hw _ => balanced_front_stationary_isolated hd hw)
 
-end PinningNote
+end Pinning

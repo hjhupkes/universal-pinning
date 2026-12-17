@@ -14,7 +14,7 @@ In particular,
 \end{theorem}
 -/
 
-import PinningAudit
-import BalancedPinning
+import Pinning.PinningAudit
+import Pinning.BalancedPinning
 
-#check_certificate PinningNote.homogeneous_pinning_all_diffusions
+#check_certificate Pinning.homogeneous_pinning_all_diffusions

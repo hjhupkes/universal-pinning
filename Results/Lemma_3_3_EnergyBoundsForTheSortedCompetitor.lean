@@ -18,17 +18,17 @@ In particular, if $v\in\mathcal A_d$, then
 \end{lemma}
 -/
 
-import PinningAudit
-import Junction.BalancedFinitePath
-import Junction.BalancedUnrestricted
-import Junction.OrderedBalancedMinimizer
-import PaperVariational
+import Pinning.PinningAudit
+import Pinning.BalancedFinitePath
+import Pinning.BalancedUnrestricted
+import Pinning.OrderedBalancedMinimizer
+import Pinning.PaperVariational
 
-#check_certificate PinningNote.sorted_segment
-#check_certificate Junction.finite_balanced_segment_bound
-#check_certificate Junction.finite_balanced_profile_action
-#check_certificate Junction.finite_balanced_profile_range
-#check_certificate Junction.finite_balanced_profile_antitone
-#check_certificate Junction.finite_balanced_profile_end_states
-#check_certificate Junction.balanced_connection_crossing
-#check_certificate Junction.balanced_action_integer_translate
+#check_certificate Pinning.sorted_segment
+#check_certificate Pinning.Lattice.finite_balanced_segment_bound
+#check_certificate Pinning.Lattice.finite_balanced_profile_action
+#check_certificate Pinning.Lattice.finite_balanced_profile_range
+#check_certificate Pinning.Lattice.finite_balanced_profile_antitone
+#check_certificate Pinning.Lattice.finite_balanced_profile_end_states
+#check_certificate Pinning.Lattice.balanced_connection_crossing
+#check_certificate Pinning.Lattice.balanced_action_integer_translate

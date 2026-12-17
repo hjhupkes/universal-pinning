@@ -1,7 +1,7 @@
-import BalancedPinning
+import Pinning.BalancedPinning
 
-open Junction Filter Complex
-namespace PinningNote
+open Pinning.Lattice Filter Complex
+namespace Pinning
 noncomputable section
 
 /-- At any two cutoffs in the small-tail neighborhoods, the two parameters give the
@@ -80,4 +80,4 @@ theorem accumulating_stationary_germ {d h : ℝ} (hd : 0 < d) (hh : 0 < h) (hs :
   exact hn j (hi _ hj (hv j))
 
 end
-end PinningNote
+end Pinning

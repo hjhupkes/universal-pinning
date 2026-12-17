@@ -11,7 +11,7 @@ is strictly increasing and takes values in $(0,1)$.
 \end{lemma}
 -/
 
-import PinningAudit
-import PaperPersistence
+import Pinning.PinningAudit
+import Pinning.PaperPersistence
 
-#check_certificate PinningNote.nearby_increasing_front
+#check_certificate Pinning.nearby_increasing_front

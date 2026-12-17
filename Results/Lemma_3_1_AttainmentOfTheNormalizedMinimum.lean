@@ -9,11 +9,11 @@ $\mathcal E_d(u^*)=m$.
 \end{lemma}
 -/
 
-import PinningAudit
-import Junction.BalancedAction
-import PaperVariational
-import PinningNoteVariational
+import Pinning.PinningAudit
+import Pinning.BalancedAction
+import Pinning.PaperVariational
+import Pinning.PinningNoteVariational
 
-#check_certificate PinningNote.normalized_minimizing_subsequence
-#check_certificate PinningNote.action_complement
-#check_certificate Junction.finite_ordered_balanced_action_end_states
+#check_certificate Pinning.normalized_minimizing_subsequence
+#check_certificate Pinning.action_complement
+#check_certificate Pinning.Lattice.finite_ordered_balanced_action_end_states

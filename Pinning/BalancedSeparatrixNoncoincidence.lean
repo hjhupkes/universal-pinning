@@ -1,13 +1,13 @@
-import BalancedEntireSeparatrices
-import AnalyticCurveCharts
-import ReciprocalTransition
-import RadoRemovability
+import Pinning.BalancedEntireSeparatrices
+import Pinning.AnalyticCurveCharts
+import Pinning.ReciprocalTransition
+import Pinning.RadoRemovability
 
 set_option autoImplicit false
 noncomputable section
 open Complex Filter Set
 open scoped Topology
-namespace PinningNote
+namespace Pinning
 
 /-- Opposite contraction dynamics exclude common germs for two entire
 regular curves with distinct, excluded endpoint states. The proof uses
@@ -80,4 +80,4 @@ theorem balanced_separatrices_no_common_germ {h : ℝ} (hh : 0 < h) :
   intro z
   simpa [div_eq_mul_inv,mul_comm] using unstable_zero_equivariance hh z
 
-end PinningNote
+end Pinning

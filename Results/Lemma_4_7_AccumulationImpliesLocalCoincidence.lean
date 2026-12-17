@@ -14,7 +14,7 @@ holomorphic map $H_V:V\to\C$ such that
 \end{lemma}
 -/
 
-import PinningAudit
-import PaperCharts
+import Pinning.PinningAudit
+import Pinning.PaperCharts
 
-#check_certificate PinningNote.accumulating_stationary_germ
+#check_certificate Pinning.accumulating_stationary_germ

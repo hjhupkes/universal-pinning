@@ -12,7 +12,7 @@ where $S,T$ are defined in \eqref{eq:pathway-curves}.
 \end{lemma}
 -/
 
-import PinningAudit
-import BalancedSeparatrixNoncoincidence
+import Pinning.PinningAudit
+import Pinning.BalancedSeparatrixNoncoincidence
 
-#check_certificate PinningNote.balanced_separatrices_no_common_germ
+#check_certificate Pinning.balanced_separatrices_no_common_germ

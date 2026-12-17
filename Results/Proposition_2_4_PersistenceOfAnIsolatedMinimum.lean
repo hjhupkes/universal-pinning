@@ -12,7 +12,7 @@ for every $|a-1/2|\leq\epsilon$.
 \end{proposition}
 -/
 
-import PinningAudit
-import PinningNoteVariational
+import Pinning.PinningAudit
+import Pinning.PinningNoteVariational
 
-#check_certificate PinningNote.persistence_from_note_hypotheses
+#check_certificate Pinning.persistence_from_note_hypotheses

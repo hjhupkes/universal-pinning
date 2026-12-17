@@ -15,9 +15,9 @@ point $s_\alpha$. In particular,
 \end{lemma}
 -/
 
-import PinningAudit
-import Junction.ScalarReducedAction
-import PaperReduction
+import Pinning.PinningAudit
+import Pinning.ScalarReducedAction
+import Pinning.PaperReduction
 
-#check_certificate Junction.scalar_relative_action_nonconstant_of_isolation
-#check_certificate PinningNote.reduced_minimum_in_ball
+#check_certificate Pinning.Lattice.scalar_relative_action_nonconstant_of_isolation
+#check_certificate Pinning.reduced_minimum_in_ball

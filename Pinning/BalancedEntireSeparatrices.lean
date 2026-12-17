@@ -1,13 +1,13 @@
-import PinningNoteSpatial
-import ContRegimeI.FunctionalEquation
+import Pinning.PinningNoteSpatial
+import Pinning.FunctionalEquation
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 
 set_option autoImplicit false
 noncomputable section
 open Complex Filter
 open scoped Topology
-namespace PinningNote
-open Junction ContRegimeI ContRegimeI.Section2
+namespace Pinning
+open Pinning.Lattice Pinning.Series Pinning.Series.Section2
 
 def canonicalQ (h : ℝ) : ℂ → ℂ := generating (coefficients (paperDelta h))
 
@@ -344,4 +344,4 @@ theorem separatrix_opposite_endpoints {h : ℝ} (hh : 0 < h) :
   rw [(separatrix_endpoints hh).1,(separatrix_endpoints hh).2]
   exact ⟨stable_one_avoids_zero hh,fun w => (unstable_zero_avoids_one hh w).symm⟩
 
-end PinningNote
+end Pinning

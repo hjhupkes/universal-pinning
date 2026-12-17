@@ -1,4 +1,4 @@
-import PinningNoteUshikiPathway
+import Pinning.PinningNoteUshikiPathway
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Algebra.Order.Archimedean.Basic
@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Complex Filter Set Metric
 open scoped Topology
-namespace PinningNote
+namespace Pinning
 
 /-- Integer iterates of a nonzero scaling preserve an invariant function. -/
 theorem scaling_invariant_zpow {q : ℂ → ℂ} {ρ : ℂ} (hρ : ρ ≠ 0)
@@ -177,4 +177,4 @@ theorem continuous_reciprocal_overlap_impossible
   intro z hz
   rw [← hlin z]
   exact hmatch z (by rw [hlin z]; exact mul_ne_zero hc0 hz)
-end PinningNote
+end Pinning

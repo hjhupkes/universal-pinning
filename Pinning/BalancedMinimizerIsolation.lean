@@ -1,12 +1,12 @@
-import ReciprocalTransition
-import PinningNoteVariational
+import Pinning.ReciprocalTransition
+import Pinning.PinningNoteVariational
 
 set_option autoImplicit false
 noncomputable section
 open Complex Filter Set
 open scoped Topology
-namespace PinningNote
-open Junction
+namespace Pinning
+open Pinning.Lattice
 
 /-- Capturing fixed local strands includes continuity of their parameters.
 This guards against other portions of nonproper entire immersed curves. -/
@@ -55,4 +55,4 @@ theorem stationary_isolation_of_curve_capture {d : ℝ} (hd : 0 < d)
     · exact Complex.ofReal_injective (congrArg Prod.fst he)
     · exact Complex.ofReal_injective (congrArg Prod.snd he)
 
-end PinningNote
+end Pinning

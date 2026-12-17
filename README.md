@@ -25,7 +25,6 @@ PowerShell users can also select a result by its manuscript label, for example `
 
 ## Proof sources
 
-- [Pinning](Pinning/) contains the variational, spatial dynamics and persistence proofs. [BalancedPinning.lean](Pinning/BalancedPinning.lean) assembles the main theorem.
-- [Junction](Pinning/Junction/) and [ContRegimeI](Pinning/ContRegimeI/) contain the project-specific dependencies required by those proofs. Both are included as source.
+- All proof modules live directly in [Pinning](Pinning/) and use `Pinning.*` imports. [BalancedPinning.lean](Pinning/BalancedPinning.lean) assembles the variational, spatial dynamics and persistence results into the main theorem.
 - [Results/statements.json](Results/statements.json) maps manuscript labels to Lean declarations. Some statements use several declarations, for example to combine a finite sorting estimate with its lattice energy bound. The correspondence with the paper is a mathematical reading of the formal statements.
 

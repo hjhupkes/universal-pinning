@@ -1,11 +1,11 @@
-import PinningNoteVariational
-import ContRegimeI.Section2Parameters
+import Pinning.PinningNoteVariational
+import Pinning.Section2Parameters
 
 set_option autoImplicit false
 noncomputable section
 open Complex
-namespace PinningNote
-open Junction ContRegimeI.Section2
+namespace Pinning
+open Pinning.Lattice Pinning.Series.Section2
 
 def spatialMap (a h : ℂ) (p : ℂ × ℂ) : ℂ × ℂ :=
   (p.2,2*p.2-p.1-h^2*complexCubic a p.2)
@@ -69,4 +69,4 @@ theorem balanced_characteristic_roots {h : ℝ} (hh : 0 < h) :
 #print axioms spatial_map_biholomorphic
 #print axioms stationary_spatial_note_encoding
 #print axioms balanced_characteristic_roots
-end PinningNote
+end Pinning
