@@ -1,0 +1,12 @@
+/.lake/
+/.build/
+/.elan/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.ir.sig
+*.log
+.DS_Store
+Thumbs.db
