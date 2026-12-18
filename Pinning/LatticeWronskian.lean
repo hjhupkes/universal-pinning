@@ -1,9 +1,8 @@
-import Pinning.Basic
-import Mathlib.Analysis.Normed.Lp.lpSpace
+import Pinning.BalancedHilbertMinimum
 
 set_option autoImplicit false
-namespace Pinning.Lattice
 noncomputable section
+namespace Pinning.Lattice
 
 def linearizedLine (a d : ℝ) (s x : ℤ → ℝ) (k : ℤ) : ℝ :=
   d*(x (k-1)-2*x k+x (k+1))+f' a (s k)*x k
@@ -35,21 +34,6 @@ theorem linearized_wronskian_constant {a d : ℝ} {s x y : ℤ → ℝ}
     have h := he (-(k:ℤ)-1)
     simp only [sub_add_cancel] at h
     exact h.symm.trans ih
-
-theorem real_l2_sequence_tendsto_zero {x : ℤ → ℝ} (hx : Memℓp x 2) :
-    Filter.Tendsto x Filter.atTop (nhds 0) := by
-  have hs : Summable (fun k => (x k)^2) := by
-    have h := hx.summable (by norm_num : 0 < (2:ENNReal).toReal)
-    simpa [Real.norm_eq_abs,Real.rpow_two,ENNReal.toReal_ofNat] using h
-  have hl := hs.tendsto_cofinite_zero.mono_left Filter.atTop_le_cofinite
-  apply Metric.tendsto_atTop.mpr
-  intro eps heps
-  obtain ⟨N,hN⟩ := Filter.eventually_atTop.mp
-    (hl.eventually (eventually_lt_nhds (sq_pos_of_pos heps)))
-  refine ⟨N,fun k hk => ?_⟩
-  rw [Real.dist_eq,sub_zero]
-  have h := hN k hk
-  exact (sq_lt_sq₀ (abs_nonneg (x k)) heps.le).mp (by simpa using h)
 
 theorem decaying_linearized_wronskian_zero {a d : ℝ} {s x y : ℤ → ℝ}
     (hd : d ≠ 0) (hx : ∀ k, linearizedLine a d s x k=0)
@@ -116,7 +100,8 @@ theorem l2_linearized_kernel_proportional {a d : ℝ} {s x y : ℤ → ℝ}
     (hnonzero : ∃ j, x j ≠ 0) : ∃ c : ℝ, ∀ k, y k=c*x k := by
   obtain ⟨j,hj⟩ := hnonzero
   have hw := decaying_linearized_wronskian_zero hd hx hy
-    (real_l2_sequence_tendsto_zero hx2) (real_l2_sequence_tendsto_zero hy2)
+    ((real_l2_sequence_tendsto_cofinite_zero hx2).mono_left Filter.atTop_le_cofinite)
+    ((real_l2_sequence_tendsto_cofinite_zero hy2).mono_left Filter.atTop_le_cofinite)
   let c := y j/x j
   let z : ℤ → ℝ := fun k => y k-c*x k
   have hz : ∀ k, linearizedLine a d s z k=0 := by
@@ -138,5 +123,4 @@ theorem l2_linearized_kernel_proportional {a d : ℝ} {s x y : ℤ → ℝ}
   change y k-c*x k=0 at h
   linarith
 
-end
 end Pinning.Lattice

@@ -31,7 +31,7 @@
     "statement_sha256": "a567d76ce3e5fb847e170aaf666d4a71ef96a9ec46ebec85dd797b18f5ddfba5",
     "status": "checked declarations",
     "declarations": [
-      "Pinning.persistence_from_note_hypotheses"
+      "Pinning.persistence_of_isolated_minimum"
     ],
     "file": "Results/Proposition_2_4_PersistenceOfAnIsolatedMinimum.lean"
   },
@@ -82,10 +82,10 @@
       "Pinning.orbit_unique",
       "Pinning.curve_iterates_limit",
       "Pinning.curve_intersection_dynamics",
-      "Pinning.stationary_spatial_note_encoding",
+      "Pinning.stationary_spatial_mesh_encoding",
       "Pinning.Lattice.stationary_two_coordinate_unique",
       "Pinning.balanced_characteristic_roots",
-      "Pinning.Series.Section2.paper_step"
+      "Pinning.Series.mesh_characteristic_identity"
     ],
     "file": "Results/Lemma_4_1_DynamicsOnTheStableAndUnstableCurves.lean"
   },

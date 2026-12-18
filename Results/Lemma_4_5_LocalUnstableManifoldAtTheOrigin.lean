@@ -16,8 +16,6 @@ and $v_i\to0$ as $i\to-\infty$. It is given by
 -/
 
 import Pinning.PinningAudit
-import Pinning.BalancedCanonicalTailChart
-import Pinning.BalancedEntireSeparatrices
 import Pinning.BalancedTailIdentification
 
 #check_certificate Pinning.local_tail_existence_uniqueness

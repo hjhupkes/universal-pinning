@@ -1,13 +1,13 @@
-import Pinning.PinningNoteVariational
-import Mathlib.Data.Finset.Max
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+import Pinning.BalancedEntireSeparatrices
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Data.Finset.Max
 
 set_option autoImplicit false
 noncomputable section
+namespace Pinning
+
 open Filter
 open scoped Topology
-namespace Pinning
 open Pinning.Lattice
 
 /-- A decaying sequence with one positive value attains a positive maximum. -/
@@ -174,6 +174,7 @@ theorem local_tail_existence_uniqueness {q : ℝ → ℝ} {d ρ : ℝ}
   intro u hu hul hu0 hustat
   exact balanced_small_stationary_tail_unique hd hu hv hul hvl
     (by simpa only [v,pow_zero,one_mul,hα] using hu0) hustat hvstat
+
 theorem stationary_tail_parameterization {q : ℝ → ℝ} {d ρ : ℝ}
     (hd : 0 ≤ d) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     (hq : AnalyticAt ℝ q 0) (hder : deriv q 0 ≠ 0) (hq0 : q 0=0)
@@ -190,5 +191,69 @@ theorem stationary_tail_parameterization {q : ℝ → ℝ} {d ρ : ℝ}
   refine ⟨ψ,hψ,h0,?_⟩
   filter_upwards [he] with α hα
   exact ⟨hα.1,fun u hu hul hu0 hustat n => congrFun (hα.2.2.2.2.2 u hu hul hu0 hustat) n⟩
+
+open Complex
+open Pinning.Series
+
+def canonicalRealQ (h x : ℝ) : ℝ := (canonicalQ h (x:ℂ)).re
+
+def canonicalRealRho (h : ℝ) : ℝ := Real.exp (-characteristicExponent h)
+
+theorem canonical_real_q_zero {h : ℝ} (hh : 0 < h) : canonicalRealQ h 0=0 := by
+  simp [canonicalRealQ, canonical_q_zero hh]
+
+theorem canonical_real_rho_bounds {h : ℝ} (hh : 0 < h) :
+    0 < canonicalRealRho h ∧ canonicalRealRho h < 1 := by
+  exact ⟨Real.exp_pos _, Real.exp_lt_one_iff.mpr (by
+    have hp := characteristic_exponent_pos hh
+    linarith)⟩
+
+theorem canonical_real_q_recurrence {d h : ℝ} (hh : 0 < h)
+    (hscale : h^2*d=1) (x : ℝ) :
+    d*(canonicalRealQ h (canonicalRealRho h*x)-2*canonicalRealQ h x+
+      canonicalRealQ h (x/canonicalRealRho h))+
+      f (1/2) (canonicalRealQ h x)=0 := by
+  have he := canonical_q_recurrence hh (x:ℂ)
+  change canonicalQ h ((x:ℂ)/(canonicalRealRho h:ℂ)) =
+    2*canonicalQ h (x:ℂ)-canonicalQ h ((canonicalRealRho h:ℂ)*(x:ℂ))-
+      (h:ℂ)^2*complexCubic (1/2) (canonicalQ h (x:ℂ)) at he
+  rw [← Complex.ofReal_div, ← Complex.ofReal_mul] at he
+  rw [canonical_q_real_coe h (x/canonicalRealRho h), canonical_q_real_coe h x,
+    canonical_q_real_coe h (canonicalRealRho h*x)] at he
+  have hr : canonicalRealQ h (x/canonicalRealRho h) =
+      2*canonicalRealQ h x-canonicalRealQ h (canonicalRealRho h*x)-
+        h^2*f (1/2) (canonicalRealQ h x) := by
+    unfold complexCubic at he
+    apply Complex.ofReal_injective
+    unfold canonicalRealQ f
+    push_cast
+    simpa only [Complex.ofReal_div,Complex.ofReal_mul] using he
+  rw [hr]
+  calc
+    d*(canonicalRealQ h (canonicalRealRho h*x)-2*canonicalRealQ h x+
+      (2*canonicalRealQ h x-canonicalRealQ h (canonicalRealRho h*x)-
+        h^2*f (1/2) (canonicalRealQ h x)))+f (1/2) (canonicalRealQ h x)
+      = -(h^2*d)*f (1/2) (canonicalRealQ h x)+f (1/2) (canonicalRealQ h x) := by ring
+    _ = 0 := by rw [hscale]; ring
+
+/-- Full identification of the actual entire sampler with every sufficiently
+small real stationary tail, using only a local analytic inverse and the
+discrete maximum principle. -/
+theorem canonical_real_tail_chart {d h : ℝ} (hd : 0 ≤ d) (hh : 0 < h)
+    (hscale : h^2*d=1) :
+    ∃ ψ : ℝ → ℝ, AnalyticAt ℝ ψ 0 ∧ ψ 0=0 ∧
+      ∀ᶠ α in nhds 0, AnalyticAt ℝ ψ α ∧
+        ∀ u : ℕ → ℝ,
+          (∀ n, u n ∈ Set.Icc (-(1/8)) (1/8)) →
+          Tendsto u atTop (nhds 0) → u 0=α →
+          (∀ n, 0 < n → halfLineResidual (f (1/2)) d u n=0) →
+          ∀ n, u n=canonicalRealQ h ((canonicalRealRho h)^n*ψ α) := by
+  apply stationary_tail_parameterization hd
+    (canonical_real_rho_bounds hh).1 (canonical_real_rho_bounds hh).2
+    (canonical_q_real_analytic hh 0)
+  · rw [(canonical_q_real_derivative_zero hh).deriv]
+    norm_num
+  · exact canonical_real_q_zero hh
+  · exact canonical_real_q_recurrence hh hscale
 
 end Pinning

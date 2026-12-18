@@ -13,6 +13,6 @@ for every $|a-1/2|\leq\epsilon$.
 -/
 
 import Pinning.PinningAudit
-import Pinning.PinningNoteVariational
+import Pinning.IncreasingFrontPersistence
 
-#check_certificate Pinning.persistence_from_note_hypotheses
+#check_certificate Pinning.persistence_of_isolated_minimum

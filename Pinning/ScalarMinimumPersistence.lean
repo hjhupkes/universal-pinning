@@ -1,11 +1,47 @@
-import Pinning.AnalyticScalarMinimum
+import Mathlib.Analysis.Analytic.ChangeOrigin
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Analytic.Linear
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 set_option autoImplicit false
-namespace Pinning.Lattice
 noncomputable section
+namespace Pinning.Lattice
 
-/-- Persistence of a genuine critical point near a nonconstant analytic
-    minimum. Only the local analytic germ is assumed. -/
+/-- A nonconstant analytic germ with a local minimum has a strict
+    punctured minimum on one whole neighborhood. -/
+theorem analytic_minimum_strict_neighborhood {f : ℝ → ℝ}
+    (ha : AnalyticAt ℝ f 0) (hm : IsLocalMin f 0)
+    (hn : ¬ ∀ᶠ t in nhds (0:ℝ), f t=f 0) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, |t| < ε → t ≠ 0 → f 0 < f t := by
+  have hne := (ha.eventually_eq_or_eventually_ne (analyticAt_const (v:=f 0))).resolve_left hn
+  have he : ∀ᶠ t in nhds (0:ℝ), t ≠ 0 → f 0 < f t := by
+    filter_upwards [hm,eventually_nhdsWithin_iff.mp hne] with t hmin hneq ht
+    change f 0 ≤ f t at hmin
+    exact lt_of_le_of_ne hmin (Ne.symm (hneq ht))
+  obtain ⟨ε,hε,he⟩ := Metric.eventually_nhds_iff.mp he
+  refine ⟨ε,hε,fun t ht hzero => he ?_ hzero⟩
+  simpa only [Real.dist_eq,sub_zero] using ht
+
+theorem interval_minimum_interior {f : ℝ → ℝ} {r : ℝ}
+    (hr : 0 < r) (hc : ContinuousOn f (Set.Icc (-r) r))
+    (hd : ∀ t ∈ Set.Ioo (-r) r, DifferentiableAt ℝ f t)
+    (hl : f 0 < f (-r)) (hu : f 0 < f r) :
+    ∃ t ∈ Set.Ioo (-r) r, HasDerivAt f 0 t ∧ IsMinOn f (Set.Icc (-r) r) t := by
+  obtain ⟨t,ht,hmin⟩ := isCompact_Icc.exists_isMinOn
+    (Set.nonempty_Icc.mpr (show -r ≤ r by linarith)) hc
+  have h0 : (0:ℝ) ∈ Set.Icc (-r) r := ⟨by linarith,hr.le⟩
+  have hmin0 : f t ≤ f 0 := hmin h0
+  have hleft : t ≠ -r := by intro h; rw [h] at hmin0; linarith
+  have hright : t ≠ r := by intro h; rw [h] at hmin0; linarith
+  have hti : t ∈ Set.Ioo (-r) r :=
+    ⟨lt_of_le_of_ne ht.1 hleft.symm,lt_of_le_of_ne ht.2 hright⟩
+  have hloc := hmin.isLocalMin (Icc_mem_nhds hti.1 hti.2)
+  have hder := (hd t hti).hasDerivAt
+  have hz := hloc.hasDerivAt_eq_zero hder
+  rw [hz] at hder
+  exact ⟨t,hti,hder,hmin⟩
+
+/-- Persistence of an interior minimum under analytic variation of the parameter. -/
 theorem analytic_scalar_minimum_persistence {g : ℝ × ℝ → ℝ} {b0 : ℝ}
     (hg : AnalyticAt ℝ g (0,b0))
     (hm : IsLocalMin (fun t : ℝ => g (t,b0)) 0)
@@ -13,7 +49,7 @@ theorem analytic_scalar_minimum_persistence {g : ℝ × ℝ → ℝ} {b0 : ℝ}
     {R : ℝ} (hR : 0 < R) :
     ∃ r δ : ℝ, 0 < r ∧ r < R ∧ 0 < δ ∧ ∀ b : ℝ, |b-b0| < δ →
       ∃ t ∈ Set.Ioo (-r) r,
-        HasDerivAt (fun x : ℝ => g (x,b)) 0 t ∧ g (t,b) ≤ g (0,b) := by
+        HasDerivAt (fun x : ℝ => g (x,b)) 0 t ∧ IsMinOn (fun x => g (x,b)) (Set.Icc (-r) r) t := by
   have hbase : AnalyticAt ℝ (fun t : ℝ => g (t,b0)) 0 :=
     AnalyticAt.comp (f:=fun t : ℝ => (t,b0)) hg (analyticAt_id.prod analyticAt_const)
   obtain ⟨α,hα,hstrict⟩ := analytic_minimum_strict_neighborhood hbase hm hn
@@ -67,11 +103,10 @@ theorem analytic_scalar_minimum_persistence {g : ℝ × ℝ → ℝ} {b0 : ℝ}
     rw [Real.dist_eq]
     exact hb.trans_le (min_le_left _ _)
   have hends := hηbound hbη
-  apply interval_minimum_critical_point hr ?_ ?_ hends.1 hends.2
+  apply interval_minimum_interior hr ?_ ?_ hends.1 hends.2
   · intro t ht
     exact (hslice t b ((abs_le.mpr ht).trans_lt hrε) hbε).continuousAt.continuousWithinAt
   · intro t ht
     exact (hslice t b ((abs_le.mpr ⟨ht.1.le,ht.2.le⟩).trans_lt hrε) hbε).differentiableAt
 
-end
 end Pinning.Lattice

@@ -1,9 +1,9 @@
-import Pinning.StationaryTailOrder
-import Pinning.LatticeHilbertOperator
+import Pinning.BalancedHessian
+import Pinning.StationaryFrontOrder
 
 set_option autoImplicit false
-namespace Pinning.Lattice
 noncomputable section
+namespace Pinning.Lattice
 
 theorem finite_strict_step_margin {s : ℤ → ℝ} (hs : ∀ k, s (k+1) < s k)
     (F : Finset ℤ) : ∃ r : ℝ, 0 < r ∧ ∀ k ∈ F, 2*r < s k-s (k+1) := by
@@ -28,15 +28,15 @@ theorem uniformly_nearby_stationary_front {d : ℝ} (hd : 0 < d) {s : ℤ → �
     (hl : Filter.Tendsto s Filter.atBot (nhds 1))
     (hr : Filter.Tendsto s Filter.atTop (nhds 0)) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1/8 ∧ ∀ (b : ℝ) (u : ℤ → ℝ),
-      |b-1/2| < 1/8 → (∀ k, |u k-s k| < ρ) →
+      |b-1/2| < 1/4 → (∀ k, |u k-s k| < ρ) →
       Filter.Tendsto u Filter.atBot (nhds 1) →
       Filter.Tendsto u Filter.atTop (nhds 0) →
       (∀ k, lineResidual b d u k=0) →
       (∀ k, 0 < u k ∧ u k < 1) ∧ StrictAnti u := by
   obtain ⟨L,hL⟩ := Filter.eventually_atBot.mp
-    (hl.eventually (eventually_gt_nhds (by norm_num : (3/4:ℝ)<1)))
+    (hl.eventually (eventually_gt_nhds (by norm_num : (7/8:ℝ)<1)))
   obtain ⟨R,hR⟩ := Filter.eventually_atTop.mp
-    (hr.eventually (eventually_lt_nhds (by norm_num : (0:ℝ)<1/4)))
+    (hr.eventually (eventually_lt_nhds (by norm_num : (0:ℝ)<1/8)))
   obtain ⟨r,hrpos,hmargin⟩ := finite_strict_step_margin hs (Finset.Icc L R)
   refine ⟨min r (1/8),lt_min hrpos (by norm_num),min_le_right _ _,?_⟩
   intro b u hb hclose huL huR heq
@@ -74,7 +74,7 @@ theorem nearby_stationary_l2_front {d : ℝ} (hd : 0 < d) {s : ℤ → ℝ}
     (hl : Filter.Tendsto s Filter.atBot (nhds 1))
     (hr : Filter.Tendsto s Filter.atTop (nhds 0)) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1/8 ∧ ∀ (b : ℝ) (v : LatticeL2),
-      |b-1/2| < 1/8 → ‖v‖ < ρ →
+      |b-1/2| < 1/4 → ‖v‖ < ρ →
       (∀ k, lineResidual b d (fun j => s j+v j) k=0) →
       (∀ k, 0 < s k+v k ∧ s k+v k < 1) ∧
       StrictAnti (fun k => s k+v k) ∧
@@ -95,5 +95,43 @@ theorem nearby_stationary_l2_front {d : ℝ} (hd : 0 < d) {s : ℤ → ℝ}
   have hh := hnear b (fun k => s k+v k) hb hclose huL huR heq
   exact ⟨hh.1,hh.2,huL,huR⟩
 
-end
 end Pinning.Lattice
+
+namespace Pinning
+
+open Pinning.Lattice Filter
+
+/-- Strict increase of nearby solutions for parameters between one quarter and three quarters. -/
+theorem nearby_increasing_front {d : ℝ} (hd : 0 < d) {s : ℤ → ℝ} (hs : StrictMono s)
+    (hl : Filter.Tendsto s Filter.atBot (nhds 0)) (hr : Filter.Tendsto s Filter.atTop (nhds 1)) :
+    ∃ r : ℝ, 0 < r ∧ ∀ (a : ℝ) (w : LatticeL2), 1/4<a → a<3/4 → ‖w‖<r →
+      (∀ k, lineResidual a d (fun j => s j+w j) k=0) →
+      StrictMono (fun j => s j+w j) ∧ ∀ j, 0<s j+w j ∧ s j+w j<1 := by
+  let v := fun j => 1-s j
+  have hl' : Filter.Tendsto v Filter.atBot (nhds 1) := by
+    simpa [v] using (tendsto_const_nhds (x:=(1:ℝ))).sub hl
+  have hr' : Filter.Tendsto v Filter.atTop (nhds 0) := by
+    simpa [v] using (tendsto_const_nhds (x:=(1:ℝ))).sub hr
+  have hstep (k : ℤ) : v (k+1)<v k := sub_lt_sub_left (hs (by omega : k<k+1)) 1
+  obtain ⟨r,hpos,_,h⟩ := nearby_stationary_l2_front hd hstep hl' hr'
+  refine ⟨r,hpos,?_⟩
+  intro a w ha hb hw he
+  have eq (j : ℤ) : v j + (-w) j = 1-(s j+w j) := by
+    change 1-s j + -w j = _; ring
+  have hstat (k : ℤ) : lineResidual (1-a) d (fun j => v j+(-w) j) k=0 := by
+    simp_rw [eq]
+    rw [line_state_reflection,he,neg_zero]
+  obtain ⟨hrange,hanti,_,_⟩ := h (1-a) (-w) (abs_lt.mpr ⟨by linarith,by linarith⟩)
+    (by simpa using hw) hstat
+  constructor
+  · intro j k hjk
+    have H := hanti hjk
+    change v k + (-w) k < v j + (-w) j at H
+    rw [eq,eq] at H
+    linarith
+  · intro j
+    have H := hrange j
+    rw [eq] at H
+    constructor <;> linarith [H.1,H.2]
+
+end Pinning

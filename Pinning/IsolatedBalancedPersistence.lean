@@ -1,8 +1,9 @@
-import Pinning.ScalarReducedAction
+import Pinning.LyapunovSchmidtReduction
+import Pinning.ScalarMinimumPersistence
 
 set_option autoImplicit false
-namespace Pinning.Lattice
 noncomputable section
+namespace Pinning.Lattice
 
 /-- Full lattice pinning near an isolated balanced minimizer.
     All analytic reduction and scalar persistence inputs are constructed;
@@ -78,7 +79,6 @@ theorem isolated_balanced_lattice_pinning {d : ℝ} (hd : 0 < d)
     simpa only [Prod.dist_eq,Real.dist_eq,sub_zero,max_lt_iff] using And.intro htε hbε)
   have heq := scalar_reduced_critical_stationary hd hs hsum hψ hperp hh.1 hh.2.1 hct
   exact ⟨reducedProfile ψ z (t,b),heq,
-    hnear b (reducedProfile ψ z (t,b)) (hb.trans hη8) hh.2.2 heq⟩
+    hnear b (reducedProfile ψ z (t,b)) (hb.trans (hη8.trans (by norm_num))) hh.2.2 heq⟩
 
-end
 end Pinning.Lattice

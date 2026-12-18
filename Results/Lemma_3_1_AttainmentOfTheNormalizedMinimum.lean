@@ -10,9 +10,8 @@ $\mathcal E_d(u^*)=m$.
 -/
 
 import Pinning.PinningAudit
-import Pinning.BalancedAction
-import Pinning.PaperVariational
-import Pinning.PinningNoteVariational
+import Pinning.ConstrainedMinimum
+import Pinning.IncreasingFrontPersistence
 
 #check_certificate Pinning.normalized_minimizing_subsequence
 #check_certificate Pinning.action_complement

@@ -1,14 +1,15 @@
-import Pinning.PinningNoteUshikiPathway
 import Pinning.AnalyticCurveCharts
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.Piecewise
-import Mathlib.Analysis.Analytic.IsolatedZeros
 
 set_option autoImplicit false
 noncomputable section
+namespace Pinning
+
 open Complex Filter Set
 open scoped Topology
-namespace Pinning
 
 /-- Finite pairs on the chosen common-germ transition. Closedness of this
 graph is an additional geometric obligation, not a consequence of merely
@@ -368,4 +369,5 @@ theorem curve_intersection_locally_isolated {S T : ℂ → ℂ × ℂ} {z w : �
     have hrψ := hchart q hqV r hrW hqr
     apply hqn (by simpa using hqne)
     simpa [← hrψ] using hqr
+
 end Pinning

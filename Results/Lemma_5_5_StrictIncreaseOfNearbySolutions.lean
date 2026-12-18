@@ -12,6 +12,6 @@ is strictly increasing and takes values in $(0,1)$.
 -/
 
 import Pinning.PinningAudit
-import Pinning.PaperPersistence
+import Pinning.NearbyStationaryFront
 
 #check_certificate Pinning.nearby_increasing_front

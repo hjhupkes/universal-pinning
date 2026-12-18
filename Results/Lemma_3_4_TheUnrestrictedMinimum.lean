@@ -9,10 +9,8 @@ $\mathcal E_d(u^*)\leq\mathcal E_d(v)$ for every $v\in\mathcal A_d$.
 -/
 
 import Pinning.PinningAudit
-import Pinning.BalancedUnrestricted
-import Pinning.OrderedBalancedMinimizer
-import Pinning.PaperVariational
-import Pinning.PinningNoteVariational
+import Pinning.ConstrainedMinimum
+import Pinning.IncreasingFrontPersistence
 
 #check_certificate Pinning.normalized_minimum_unrestricted
 #check_certificate Pinning.Lattice.ordered_balanced_real_action_minimum

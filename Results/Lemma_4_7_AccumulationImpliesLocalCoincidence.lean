@@ -15,6 +15,6 @@ holomorphic map $H_V:V\to\C$ such that
 -/
 
 import Pinning.PinningAudit
-import Pinning.PaperCharts
+import Pinning.AccumulatingIntersections
 
 #check_certificate Pinning.accumulating_stationary_germ

@@ -25,12 +25,7 @@ taking $w=w(s,\alpha)$ with $G(s,\alpha)=0$.
 -/
 
 import Pinning.PinningAudit
-import Pinning.ProjectedLatticeReduction
-import Pinning.ReducedActionLifting
-import Pinning.RelativeActionMinimum
-import Pinning.ScalarKernelReduction
-import Pinning.ScalarReducedAction
-import Pinning.PaperReduction
+import Pinning.ReducedMinimum
 
 #check_certificate Pinning.Lattice.balanced_projected_analytic_reduction
 #check_certificate Pinning.Lattice.balanced_scalar_analytic_reduction

@@ -1,17 +1,18 @@
-import Pinning.PinningNoteSpatial
-import Pinning.FunctionalEquation
+import Pinning.NagumoFunctionalEquation
+import Pinning.SpatialDynamics
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 
 set_option autoImplicit false
 noncomputable section
+namespace Pinning
+
 open Complex Filter
 open scoped Topology
-namespace Pinning
-open Pinning.Lattice Pinning.Series Pinning.Series.Section2
+open Pinning.Lattice Pinning.Series
 
-def canonicalQ (h : ℝ) : ℂ → ℂ := generating (coefficients (paperDelta h))
+def canonicalQ (h : ℝ) : ℂ → ℂ := generating (coefficients (characteristicExponent h))
 
-def balancedRho (h : ℝ) : ℂ := (Real.exp (-paperDelta h) : ℂ)
+def balancedRho (h : ℝ) : ℂ := (Real.exp (-characteristicExponent h) : ℂ)
 
 def stableOne (h : ℝ) (z : ℂ) : ℂ × ℂ :=
   (1-canonicalQ h z,1-canonicalQ h (balancedRho h*z))
@@ -21,38 +22,38 @@ def unstableZero (h : ℝ) (z : ℂ) : ℂ × ℂ :=
 
 theorem balanced_rho_bounds {h : ℝ} (hh : 0 < h) :
     balancedRho h ≠ 0 ∧ 0 < ‖balancedRho h‖ ∧ ‖balancedRho h‖ < 1 := by
-  have hp := Real.exp_pos (-paperDelta h)
-  have hl := Real.exp_lt_one_iff.mpr (neg_neg_of_pos (paper_delta_pos hh))
-  have hn : ‖balancedRho h‖ = Real.exp (-paperDelta h) := by
-    change ‖((Real.exp (-paperDelta h):ℝ):ℂ)‖ = _
+  have hp := Real.exp_pos (-characteristicExponent h)
+  have hl := Real.exp_lt_one_iff.mpr (neg_neg_of_pos (characteristic_exponent_pos hh))
+  have hn : ‖balancedRho h‖ = Real.exp (-characteristicExponent h) := by
+    change ‖((Real.exp (-characteristicExponent h):ℝ):ℂ)‖ = _
     rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos hp]
   rw [hn]
-  exact ⟨by change ((Real.exp (-paperDelta h):ℝ):ℂ) ≠ 0
+  exact ⟨by change ((Real.exp (-characteristicExponent h):ℝ):ℂ) ≠ 0
             exact_mod_cast (ne_of_gt hp),hp,hl⟩
 
 theorem canonical_q_entire {h : ℝ} (hh : 0 < h) :
     Differentiable ℂ (canonicalQ h) :=
-  generating_entire (paper_delta_pos hh) (coefficients_isSequence (paper_delta_pos hh))
+  generating_entire (characteristic_exponent_pos hh) (coefficients_satisfy_recurrence (characteristic_exponent_pos hh))
 
 theorem canonical_q_zero {h : ℝ} (hh : 0 < h) : canonicalQ h 0 = 0 := by
-  have ha := coefficients_isSequence (paper_delta_pos hh)
+  have ha := coefficients_satisfy_recurrence (characteristic_exponent_pos hh)
   unfold canonicalQ generating
   rw [tsum_eq_single 0]
   · simp [ha.zero]
   · intro k hk; simp [hk]
 
 theorem canonical_q_derivative_series {h : ℝ} (hh : 0 < h) (z : ℂ) :
-    HasSum (fun k : ℕ => (-1:ℂ)^(k-1)*(coefficients (paperDelta h) k:ℂ)*
+    HasSum (fun k : ℕ => (-1:ℂ)^(k-1)*(coefficients (characteristicExponent h) k:ℂ)*
       ((k:ℂ)*z^(k-1))) (deriv (canonicalQ h) z) := by
-  have hd := paper_delta_pos hh
-  have ha := coefficients_isSequence hd
-  let a := coefficients (paperDelta h)
+  have hd := characteristic_exponent_pos hh
+  have ha := coefficients_satisfy_recurrence hd
+  let a := coefficients (characteristicExponent h)
   let R := ‖z‖+1
   have hR : 0 ≤ R := by dsimp [R]; positivity
   have hb (k : ℕ) (w : ℂ) (hw : w ∈ Metric.ball 0 R) :
       ‖(-1:ℂ)^(k-1)*(a k:ℂ)*w^k‖ ≤ a k*R^k := by
     rw [norm_generating_term hd ha]
-    apply mul_le_mul_of_nonneg_left _ (sequence_bounds hd ha k).1
+    apply mul_le_mul_of_nonneg_left _ (coefficient_bounds hd ha k).1
     exact pow_le_pow_left₀ (norm_nonneg w)
       (by simpa only [Metric.mem_ball,dist_zero_right] using hw : ‖w‖ < R).le k
   have hz : z ∈ Metric.ball 0 R := by simp [R,Metric.mem_ball,dist_zero_right]
@@ -69,7 +70,7 @@ theorem canonical_q_derivative_series {h : ℝ} (hh : 0 < h) (z : ℂ) :
 
 theorem canonical_q_deriv_zero {h : ℝ} (hh : 0 < h) :
     HasDerivAt (canonicalQ h) 1 0 := by
-  have ha := coefficients_isSequence (paper_delta_pos hh)
+  have ha := coefficients_satisfy_recurrence (characteristic_exponent_pos hh)
   have hs := canonical_q_derivative_series hh (0:ℂ)
   have he : deriv (canonicalQ h) 0 = 1 := by
     rw [← hs.tsum_eq]
@@ -101,16 +102,16 @@ theorem canonical_q_recurrence {h : ℝ} (hh : 0 < h) (z : ℂ) :
     canonicalQ h (z / balancedRho h) =
       2*canonicalQ h z-canonicalQ h (balancedRho h*z)-
         (h:ℂ)^2*complexCubic (1/2) (canonicalQ h z) := by
-  have ha := coefficients_isSequence (paper_delta_pos hh)
-  have hs := generating_nagumo (paper_delta_pos hh) ha z
-  have he : z / balancedRho h = z * (Real.exp (paperDelta h):ℂ) := by
+  have ha := coefficients_satisfy_recurrence (characteristic_exponent_pos hh)
+  have hs := generating_nagumo (characteristic_exponent_pos hh) ha z
+  have he : z / balancedRho h = z * (Real.exp (characteristicExponent h):ℂ) := by
     simp [balancedRho,Real.exp_neg,div_eq_mul_inv]
-  have ht : (h:ℂ)^2 = 4*((Real.cosh (paperDelta h):ℂ)-1) := by
-    exact_mod_cast (paper_step (h:=h))
+  have ht : (h:ℂ)^2 = 4*((Real.cosh (characteristicExponent h):ℂ)-1) := by
+    exact_mod_cast (mesh_characteristic_identity (h:=h))
   rw [he]
   change generating _ _ = _
   simp only [canonicalQ,balancedRho,complexCubic,nagumo] at *
-  rw [mul_comm (Real.exp (-paperDelta h):ℂ) z]
+  rw [mul_comm (Real.exp (-characteristicExponent h):ℂ) z]
   rw [ht]
   linear_combination hs
 
@@ -164,7 +165,7 @@ theorem unstable_zero_derivative_zero {h : ℝ} (hh : 0 < h) :
 
 theorem canonical_q_real (h t : ℝ) :
     canonicalQ h (t:ℂ) =
-      ((∑' k : ℕ, (-1:ℝ)^(k-1)*coefficients (paperDelta h) k*t^k):ℝ) := by
+      ((∑' k : ℕ, (-1:ℝ)^(k-1)*coefficients (characteristicExponent h) k*t^k):ℝ) := by
   simp only [canonicalQ,generating,Complex.ofReal_tsum,Complex.ofReal_mul,
     Complex.ofReal_pow,Complex.ofReal_neg,Complex.ofReal_one]
 

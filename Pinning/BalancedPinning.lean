@@ -1,14 +1,15 @@
-import Pinning.BalancedCoreCurveCapture
+import Pinning.BalancedFrontTailCapture
 import Pinning.BalancedSeparatrixNoncoincidence
 
 set_option autoImplicit false
 noncomputable section
+namespace Pinning
+
 open Complex Filter Set
 open scoped Topology
-namespace Pinning
 open Pinning.Lattice
 
-/-- Isolation for actual increasing balanced fronts, with no geometric input. -/
+/-- Every strictly increasing balanced front is isolated among stationary ℓ² perturbations. -/
 theorem balanced_front_stationary_isolated {d : ℝ} (hd : 0 < d)
     {w : ℤ → ℝ} (hw : IncreasingFront (1/2) d w) : StationaryIsolated d w := by
   let h : ℝ := Real.sqrt d⁻¹
@@ -25,13 +26,12 @@ theorem balanced_front_stationary_isolated {d : ℝ} (hd : 0 < d)
     (balanced_separatrices_no_common_germ hh)
     (balanced_core_curve_capture hd hh hscale hw)
 
-/-- The literal all-diffusion pinning conclusion: no isolation, transversality,
-or positive-width premise is imported. -/
+/-- For each positive diffusion the pinning interval contains a neighborhood of balance. -/
 theorem homogeneous_pinning_all_diffusions {d : ℝ} (hd : 0 < d) :
     (∃ ε : ℝ, 0 < ε ∧ ε < 1/2 ∧
       Set.Icc (1/2-ε) (1/2+ε) ⊆ pinningSet d) ∧
       sInf (pinningSet d) < 1/2 ∧ 1/2 < sSup (pinningSet d) := by
-  exact homogeneous_pinning_from_note_isolation hd
+  exact positive_width_of_minimizer_isolation hd
     (fun _ hw _ => balanced_front_stationary_isolated hd hw)
 
 end Pinning

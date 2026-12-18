@@ -19,10 +19,7 @@ In particular, if $v\in\mathcal A_d$, then
 -/
 
 import Pinning.PinningAudit
-import Pinning.BalancedFinitePath
-import Pinning.BalancedUnrestricted
-import Pinning.OrderedBalancedMinimizer
-import Pinning.PaperVariational
+import Pinning.ConstrainedMinimum
 
 #check_certificate Pinning.sorted_segment
 #check_certificate Pinning.Lattice.finite_balanced_segment_bound

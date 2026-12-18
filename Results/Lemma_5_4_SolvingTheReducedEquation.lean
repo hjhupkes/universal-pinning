@@ -16,8 +16,7 @@ point $s_\alpha$. In particular,
 -/
 
 import Pinning.PinningAudit
-import Pinning.ScalarReducedAction
-import Pinning.PaperReduction
+import Pinning.ReducedMinimum
 
 #check_certificate Pinning.Lattice.scalar_relative_action_nonconstant_of_isolation
 #check_certificate Pinning.reduced_minimum_in_ball

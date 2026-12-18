@@ -12,8 +12,7 @@ If $u^*$ is a minimizing front, then $H$ is also nonnegative.
 -/
 
 import Pinning.PinningAudit
-import Pinning.LatticeHilbertQuadratic
-import Pinning.PaperHessian
+import Pinning.HessianAtEndLimits
 
 #check_certificate Pinning.hessian_for_end_limits
 #check_certificate Pinning.Lattice.balanced_hessian_nonnegative_of_minimum

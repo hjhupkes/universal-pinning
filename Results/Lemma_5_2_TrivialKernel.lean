@@ -11,9 +11,7 @@ on this branch.
 -/
 
 import Pinning.PinningAudit
-import Pinning.AnalyticImplicitBranch
 import Pinning.NondegenerateLatticeBranch
-import Pinning.PaperBranch
 
 #check_certificate Pinning.Lattice.analytic_implicit_branch
 #check_certificate Pinning.analytic_unique_branch

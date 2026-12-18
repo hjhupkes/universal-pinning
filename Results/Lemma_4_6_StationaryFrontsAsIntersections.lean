@@ -19,6 +19,6 @@ Then, with $K=R-L+1$,
 -/
 
 import Pinning.PinningAudit
-import Pinning.PaperCharts
+import Pinning.AccumulatingIntersections
 
 #check_certificate Pinning.arbitrary_tail_cutoffs

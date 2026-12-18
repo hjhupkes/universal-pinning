@@ -10,6 +10,6 @@ strictly increasing.
 -/
 
 import Pinning.PinningAudit
-import Pinning.PinningNoteVariational
+import Pinning.IncreasingFrontPersistence
 
 #check_certificate Pinning.exists_increasing_action_minimizer

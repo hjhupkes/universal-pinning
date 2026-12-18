@@ -1,12 +1,13 @@
+import Mathlib.Analysis.Analytic.ChangeOrigin
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Analytic.ChangeOrigin
 
 set_option autoImplicit false
 noncomputable section
+namespace Pinning
+
 open Filter Set Metric
 open scoped Topology
-namespace Pinning
 
 /-- A regular scalar projection gives a single analytic candidate for every
 nearby matching pair of two parametrized plane curves. -/
