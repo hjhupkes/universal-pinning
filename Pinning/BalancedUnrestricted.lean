@@ -48,27 +48,27 @@ theorem balanced_clamp_summable {d : ℝ} (hd : 0 ≤ d) {u : ℤ → ℝ}
     (balanced_clamp_action_term hd u) hu
 
 theorem balanced_clamp_end_states {u : ℤ → ℝ}
-    (hl : Filter.Tendsto u Filter.atBot (nhds 1))
-    (hr : Filter.Tendsto u Filter.atTop (nhds 0)) :
-    Filter.Tendsto (fun j => balancedClamp (u j)) Filter.atBot (nhds 1) ∧
-      Filter.Tendsto (fun j => balancedClamp (u j)) Filter.atTop (nhds 0) := by
+    (hl : Filter.Tendsto u Filter.atBot (nhds 0))
+    (hr : Filter.Tendsto u Filter.atTop (nhds 1)) :
+    Filter.Tendsto (fun j => balancedClamp (u j)) Filter.atBot (nhds 0) ∧
+      Filter.Tendsto (fun j => balancedClamp (u j)) Filter.atTop (nhds 1) := by
   have hc : Continuous balancedClamp := by unfold balancedClamp; fun_prop
   constructor
-  · simpa [Function.comp_def,balancedClamp] using (hc.tendsto 1).comp hl
-  · simpa [Function.comp_def,balancedClamp] using (hc.tendsto 0).comp hr
+  · simpa [Function.comp_def,balancedClamp] using (hc.tendsto 0).comp hl
+  · simpa [Function.comp_def,balancedClamp] using (hc.tendsto 1).comp hr
 
 theorem ordered_balanced_minimum_finite_path {d : ℝ} (hd : 0 ≤ d) {s : ℤ → ℝ}
-    (hmin : ∀ v : ℤ → ℝ, (∀ k, 0 ≤ v k ∧ v k ≤ 1) → Antitone v →
-      Filter.Tendsto v Filter.atBot (nhds 1) → Filter.Tendsto v Filter.atTop (nhds 0) →
+    (hmin : ∀ v : ℤ → ℝ, (∀ k, 0 ≤ v k ∧ v k ≤ 1) → Monotone v →
+      Filter.Tendsto v Filter.atBot (nhds 0) → Filter.Tendsto v Filter.atTop (nhds 1) →
       Summable (balancedActionTerm d v) →
       (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k)
     (xs : List ℝ) (hx : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) :
-    (∑' k, balancedActionTerm d s k) ≤ finiteBalancedAction d 1 0 xs := by
+    (∑' k, balancedActionTerm d s k) ≤ finiteBalancedAction d 0 1 xs := by
   obtain ⟨ys,hp,hm,he⟩ := finite_balanced_action_rearrangement hd xs (by norm_num) hx
   have hy : ∀ y ∈ ys, 0 ≤ y ∧ y ≤ 1 := fun y hy => hx y (hp.mem_iff.mp hy)
   obtain ⟨hsum,henergy⟩ := finite_balanced_profile_action d ys
   obtain ⟨hl,hr⟩ := finite_balanced_profile_end_states ys
-  have h := hmin _ (finite_balanced_profile_range hy) (finite_balanced_profile_antitone hy hm) hl hr hsum
+  have h := hmin _ (finite_balanced_profile_range hy) (finite_balanced_profile_monotone hy hm) hl hr hsum
   rw [henergy] at h
   exact h.trans he
 
@@ -84,8 +84,8 @@ theorem path_squared_jumps_segment (u : ℕ → ℝ) (a b : ℝ) (n : ℕ) :
       ring
 
 theorem finite_balanced_segment_bound {d : ℝ} (hd : 0 ≤ d) (v : ℤ → ℝ) (L : ℤ) (n : ℕ) :
-    finiteBalancedAction d 1 0 ((List.range (n+1)).map (fun i : ℕ => v (L+(i:ℤ)))) ≤
-      d/2*(1-v L)^2 + d/2*(v (L+n))^2 +
+    finiteBalancedAction d 0 1 ((List.range (n+1)).map (fun i : ℕ => v (L+(i:ℤ)))) ≤
+      d/2*(v L)^2 + d/2*(1-v (L+n))^2 +
         ∑ i ∈ Finset.range (n+1), balancedActionTerm d v (L+i) := by
   have hpot : (((List.range (n+1)).map (fun i : ℕ => v (L+(i:ℤ)))).map balancedWell).sum =
       ∑ i ∈ Finset.range (n+1), balancedWell (v (L+i)) := by
@@ -116,12 +116,12 @@ theorem finite_balanced_segment_bound {d : ℝ} (hd : 0 ≤ d) (v : ℤ → ℝ)
 /-- Unrestricted minimality follows from finite sorting and end-state
     truncation. No tail rate, stationary equation or compactness is assumed. -/
 theorem ordered_balanced_minimum_unrestricted {d : ℝ} (hd : 0 ≤ d) {s : ℤ → ℝ}
-    (hmin : ∀ v : ℤ → ℝ, (∀ k, 0 ≤ v k ∧ v k ≤ 1) → Antitone v →
-      Filter.Tendsto v Filter.atBot (nhds 1) → Filter.Tendsto v Filter.atTop (nhds 0) →
+    (hmin : ∀ v : ℤ → ℝ, (∀ k, 0 ≤ v k ∧ v k ≤ 1) → Monotone v →
+      Filter.Tendsto v Filter.atBot (nhds 0) → Filter.Tendsto v Filter.atTop (nhds 1) →
       Summable (balancedActionTerm d v) →
       (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k)
-    {v : ℤ → ℝ} (hvl : Filter.Tendsto v Filter.atBot (nhds 1))
-    (hvr : Filter.Tendsto v Filter.atTop (nhds 0))
+    {v : ℤ → ℝ} (hvl : Filter.Tendsto v Filter.atBot (nhds 0))
+    (hvr : Filter.Tendsto v Filter.atTop (nhds 1))
     (hvsum : Summable (balancedActionTerm d v)) :
     (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k := by
   let w : ℤ → ℝ := fun k => balancedClamp (v k)
@@ -133,10 +133,10 @@ theorem ordered_balanced_minimum_unrestricted {d : ℝ} (hd : 0 ≤ d) {s : ℤ 
   suffices hs : (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d w k from hs.trans hwle
   apply le_of_forall_pos_le_add
   intro ε hε
-  have hl : Filter.Tendsto (fun k => d/2*(1-w k)^2) Filter.atBot (nhds 0) := by
-    convert (tendsto_const_nhds.mul ((tendsto_const_nhds.sub hwl).pow 2)) using 1; norm_num
-  have hr : Filter.Tendsto (fun k => d/2*(w k)^2) Filter.atTop (nhds 0) := by
-    convert (tendsto_const_nhds.mul (hwr.pow 2)) using 1; norm_num
+  have hl : Filter.Tendsto (fun k => d/2*(w k)^2) Filter.atBot (nhds 0) := by
+    convert (tendsto_const_nhds.mul (hwl.pow 2)) using 1; norm_num
+  have hr : Filter.Tendsto (fun k => d/2*(1-w k)^2) Filter.atTop (nhds 0) := by
+    convert (tendsto_const_nhds.mul ((tendsto_const_nhds.sub hwr).pow 2)) using 1; norm_num
 
   obtain ⟨L,hL⟩ := Filter.eventually_atBot.mp (hl.eventually (eventually_lt_nhds (by linarith : (0:ℝ)<ε/2)))
   obtain ⟨J,hJ⟩ := Filter.eventually_atTop.mp (hr.eventually (eventually_lt_nhds (by linarith : (0:ℝ)<ε/2)))
@@ -166,19 +166,5 @@ theorem ordered_balanced_minimum_unrestricted {d : ℝ} (hd : 0 ≤ d) {s : ℤ 
     exact hh
   rw [hR] at hsegment
   linarith
-
-/-- The balanced stationary front minimizes against all real finite-action
-    connections, without any range or monotonicity assumption on competitors. -/
-theorem exists_unrestricted_balanced_stationary_front {d : ℝ} (hd : 0 < d) :
-    ∃ s : ℤ → ℝ, (∀ k, 0 < s k ∧ s k < 1) ∧ Antitone s ∧
-      (∀ k, s (k+1) < s k) ∧ (∀ k, lineResidual (1/2) d s k=0) ∧
-      Summable (balancedActionTerm d s) ∧ (∑' k, balancedActionTerm d s k) ≤ d/2 ∧
-      Filter.Tendsto s Filter.atBot (nhds 1) ∧ Filter.Tendsto s Filter.atTop (nhds 0) ∧
-      (∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 1) →
-        Filter.Tendsto v Filter.atTop (nhds 0) → Summable (balancedActionTerm d v) →
-        (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k) := by
-  obtain ⟨s,hr,hm,hstep,hstat,hsum,hbound,hl,hrgt,hmin⟩ := exists_balanced_stationary_front hd
-  exact ⟨s,hr,hm,hstep,hstat,hsum,hbound,hl,hrgt,
-    fun _ hvl hvr hvsum => ordered_balanced_minimum_unrestricted hd.le hmin hvl hvr hvsum⟩
 
 end Pinning.Lattice

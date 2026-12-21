@@ -10,5 +10,7 @@ require mathlib from git
 lean_lib Pinning where
   globs := #[`Pinning.+]
 
+lean_lib Definitions
+
 @[default_target]
 lean_lib Results

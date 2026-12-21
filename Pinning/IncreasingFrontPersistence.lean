@@ -32,75 +32,13 @@ def StationaryIsolated (d : ℝ) (w : ℤ → ℝ) : Prop :=
   ∃ r : ℝ, 0 < r ∧ ∀ x : LatticeL2, ‖x‖ < r →
     (∀ n, lineResidual (1/2) d (fun j => w j + x j) n = 0) → x = 0
 
-theorem action_term_complement (d : ℝ) (w : ℤ → ℝ) (n : ℤ) :
-    balancedActionTerm d (fun j => 1 - w j) n = balancedActionTerm d w n := by
-  unfold balancedActionTerm balancedWell
-  ring
-
-theorem action_complement (d : ℝ) (w : ℤ → ℝ) :
-    action d (fun j => 1 - w j) = action d w := by
-  apply tsum_congr
-  exact action_term_complement d w
-
-theorem complement_front {a d : ℝ} {w : ℤ → ℝ}
-    (hrange : ∀ n, 0 < w n ∧ w n < 1) (hm : StrictAnti w)
-    (hs : ∀ n, lineResidual a d w n = 0)
-    (hl : Tendsto w atBot (nhds 1)) (hr : Tendsto w atTop (nhds 0)) :
-    IncreasingFront (1-a) d (fun n => 1-w n) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · intro n
-    constructor <;> linarith [(hrange n).1, (hrange n).2]
-  · intro i j hij
-    have h := hm hij
-    linarith
-  · intro n
-    rw [line_state_reflection, hs, neg_zero]
-  · simpa only [sub_self] using
-      ((tendsto_const_nhds : Tendsto (fun _ : ℤ => (1:ℝ)) atBot (nhds 1)).sub hl)
-  · simpa only [sub_zero] using (tendsto_const_nhds.sub hr)
-
 /-- An increasing balanced front minimizing the action over all admissible profiles. -/
 theorem exists_increasing_action_minimizer {d : ℝ} (hd : 0 < d) :
     ∃ w : ℤ → ℝ, IncreasingFront (1/2) d w ∧ IsActionMinimizer d w ∧
       ∀ x : LatticeL2, action d w ≤ action d (fun n => w n + x n) := by
-  obtain ⟨s,hs,_hm,hstep,hstat,hsum,_hbound,hl,hr,hmin,hl2⟩ :=
+  obtain ⟨s,hs,hm,hstat,hsum,_hbound,hl,hr,hmin,hl2⟩ :=
     exists_balanced_full_action_minimum hd
-  let w : ℤ → ℝ := fun n => 1-s n
-  have hanti : StrictAnti s := strictAnti_int_of_succ_lt hstep
-  have hfront : IncreasingFront (1/2) d w := by
-    simpa only [show (1:ℝ)-1/2=1/2 by norm_num] using
-      complement_front hs hanti hstat hl hr
-  have hsumw : Summable (balancedActionTerm d w) := by
-    convert hsum using 1
-    funext n
-    exact action_term_complement d s n
-  have hminw : ∀ q : ℤ → ℝ, Tendsto q atBot (nhds 0) →
-      Tendsto q atTop (nhds 1) → Summable (balancedActionTerm d q) →
-        action d w ≤ action d q := by
-    intro q hql hqr hqsum
-    have hql' : Tendsto (fun n => 1-q n) atBot (nhds 1) := by
-      simpa only [sub_zero] using (tendsto_const_nhds.sub hql)
-    have hqr' : Tendsto (fun n => 1-q n) atTop (nhds 0) := by
-      simpa only [sub_self] using
-        ((tendsto_const_nhds : Tendsto (fun _ : ℤ => (1:ℝ)) atTop (nhds 1)).sub hqr)
-    have hqsum' : Summable (balancedActionTerm d (fun n => 1-q n)) := by
-      convert hqsum using 1
-      funext n
-      exact action_term_complement d q n
-    have h := hmin (fun n => 1-q n) hql' hqr' hqsum'
-    change action d s ≤ action d (fun n => 1-q n) at h
-    rw [action_complement] at h
-    simpa only [w, action_complement] using h
-  refine ⟨w,hfront,⟨hsumw,hminw⟩,?_⟩
-  intro x
-  have h := (hl2 (fun n => -x n) (lp.memℓp (-x))).2
-  have he : (fun n => s n + -x n) = (fun n => 1-(w n+x n)) := by
-    funext n
-    dsimp [w]
-    ring
-  change action d s ≤ action d (fun n => s n + -x n) at h
-  rw [he,action_complement] at h
-  simpa only [w,action_complement] using h
+  exact ⟨s,⟨hs,hm,hstat,hl,hr⟩,⟨hsum,hmin⟩,fun x => (hl2 x (lp.memℓp x)).2⟩
 
 /-- The entire persistence conclusion, including closed parameter endpoints,
 strict increase, the stationary recurrence, range and both natural end states. -/
@@ -111,62 +49,13 @@ theorem increasing_minimizer_persistence {d : ℝ} (hd : 0 < d) {w : ℤ → ℝ
     (hiso : StationaryIsolated d w) :
     ∃ ε : ℝ, 0 < ε ∧ ε < 1/2 ∧
       ∀ a ∈ Set.Icc (1/2-ε) (1/2+ε), ∃ q, IncreasingFront a d q := by
-  let s : ℤ → ℝ := fun n => 1-w n
-  have hs : ∀ n, 0 ≤ s n ∧ s n ≤ 1 := by
-    intro n
-    dsimp [s]
-    constructor <;> linarith [(hw.1 n).1,(hw.1 n).2]
-  have hsstat : ∀ n, lineResidual (1/2) d s n=0 := by
-    intro n
-    have h := line_state_reflection (1/2) d w n
-    norm_num only [show (1:ℝ)-1/2=1/2 by norm_num,hw.2.2.1 n,neg_zero] at h
-    exact h
-  have hsstep : ∀ n, s (n+1)<s n := by
-    intro n
-    have h := hw.2.1 (show n<n+1 by omega)
-    dsimp [s]
-    linarith
-  have hsl : Tendsto s atBot (nhds 1) := by
-    simpa only [sub_zero] using (tendsto_const_nhds.sub hw.2.2.2.1)
-  have hsr : Tendsto s atTop (nhds 0) := by
-    simpa only [sub_self] using
-      ((tendsto_const_nhds : Tendsto (fun _ : ℤ => (1:ℝ)) atTop (nhds 1)).sub hw.2.2.2.2)
-  have hssum : Summable (balancedActionTerm d s) := by
-    convert hsum using 1
-    funext n
-    exact action_term_complement d w n
-  have hsmin : ∀ v : LatticeL2, action d s ≤ action d (fun n => s n+v n) := by
-    intro v
-    have h := hmin (-v)
-    have he : (fun n => w n+(-v) n) = (fun n => 1-(s n+v n)) := by
-      funext n
-      change w n + -v n=1-(s n+v n)
-      dsimp [s]
-      ring
-    rw [he, action_complement] at h
-    simpa only [s,action_complement] using h
-  have hsiso : ∃ r : ℝ, 0 < r ∧ ∀ v : LatticeL2, ‖v‖ < r →
-      (∀ n, lineResidual (1/2) d (fun j => s j+v j) n=0) → v=0 := by
-    obtain ⟨r,hr,hisol⟩ := hiso
-    refine ⟨r,hr,fun v hv hstat => ?_⟩
-    have hneg : -v=0 := hisol (-v) (by simpa using hv) (fun n => by
-      have h := line_state_reflection (1/2) d (fun j => s j+v j) n
-      norm_num only [show (1:ℝ)-1/2=1/2 by norm_num,hstat n,neg_zero] at h
-      have he : (fun j => 1-(s j+v j)) = (fun j => w j+(-v) j) := by
-        funext j
-        change 1-(s j+v j)=w j + -v j
-        dsimp [s]
-        ring
-      rw [he] at h
-      exact h)
-    exact neg_eq_zero.mp hneg
-  obtain ⟨η,hη,hηsmall,hpersist⟩ := isolated_balanced_lattice_pinning hd hs hssum
-    hsstep hsl hsr hsstat hsmin hsiso
+  obtain ⟨η,hη,hηsmall,hpersist⟩ := isolated_balanced_lattice_pinning hd
+    (fun n => ⟨(hw.1 n).1.le,(hw.1 n).2.le⟩) hsum
+    (fun n => hw.2.1 (show n < n+1 by omega)) hw.2.2.2.1 hw.2.2.2.2 hw.2.2.1 hmin hiso
   refine ⟨η/2, by positivity, by linarith, fun a ha => ?_⟩
-  have hab : |(1-a)-1/2|<η := abs_lt.mpr ⟨by linarith [ha.1,ha.2],by linarith [ha.1,ha.2]⟩
-  obtain ⟨v,hvstat,hvrange,hvmono,hvl,hvr⟩ := hpersist (1-a) hab
-  have h := complement_front hvrange hvmono hvstat hvl hvr
-  exact ⟨_,by simpa only [sub_sub_cancel] using h⟩
+  have hab : |a-1/2| < η := abs_lt.mpr ⟨by linarith [ha.1],by linarith [ha.2]⟩
+  obtain ⟨v,hvstat,hvrange,hvmono,hvl,hvr⟩ := hpersist a hab
+  exact ⟨fun n => w n + v n,hvrange,hvmono,hvstat,hvl,hvr⟩
 
 /-- Stationary isolation of a balanced action minimizer implies persistence near balance. -/
 theorem persistence_of_isolated_minimum {d : ℝ} (hd : 0 < d) {w : ℤ → ℝ}
@@ -176,11 +65,9 @@ theorem persistence_of_isolated_minimum {d : ℝ} (hd : 0 < d) {w : ℤ → ℝ}
       ∀ a ∈ Set.Icc (1/2-ε) (1/2+ε), ∃ q, IncreasingFront a d q := by
   have hl2 : ∀ x : LatticeL2, action d w ≤ action d (fun n => w n+x n) := by
     intro x
-    have hs := balanced_l2_perturbation_summable hd.le
-      (fun n => ⟨(hw.1 n).1.le,(hw.1 n).2.le⟩) hm.1 (lp.memℓp x)
-    have hz := real_l2_sequence_tendsto_cofinite_zero (lp.memℓp x)
-    exact hm.2 _ (by simpa using hw.2.2.2.1.add (hz.mono_left atBot_le_cofinite))
-      (by simpa using hw.2.2.2.2.add (hz.mono_left atTop_le_cofinite)) hs
+    exact (balanced_front_l2_action_minimum hd.le
+      (fun n => ⟨(hw.1 n).1.le,(hw.1 n).2.le⟩) hm.1
+      hw.2.2.2.1 hw.2.2.2.2 hm.2 x (lp.memℓp x)).2
   exact increasing_minimizer_persistence hd hw hm.1 hl2 hiso
 
 /-- Isolation of one consecutive pair implies stationary isolation in ℓ². -/

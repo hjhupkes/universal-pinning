@@ -1,6 +1,6 @@
 # Results
 
-Each file contains the manuscript statement and checks the corresponding Lean declarations. The identifiers in the source files are stable manuscript labels.
+Each file contains the manuscript statement and checks the corresponding Lean declarations. The identifiers in the source files are stable manuscript labels. See the [definitions guide](../Definitions/README.md) for the notation and hypotheses.
 
 | Result | Title |
 | --- | --- |

@@ -92,18 +92,18 @@ namespace Pinning.Lattice
 theorem nondegenerate_balanced_lattice_branch {d : ℝ} (hd : 0 < d)
     {s : ℤ → ℝ} (hs : ∀ k, 0 ≤ s k ∧ s k ≤ 1)
     (hsum : Summable (balancedActionTerm d s))
-    (hstep : ∀ k, s (k+1) < s k)
-    (hl : Filter.Tendsto s Filter.atBot (nhds 1))
-    (hr : Filter.Tendsto s Filter.atTop (nhds 0))
+    (hstep : ∀ k, s k < s (k+1))
+    (hl : Filter.Tendsto s Filter.atBot (nhds 0))
+    (hr : Filter.Tendsto s Filter.atTop (nhds 1))
     (hstat : ∀ k, lineResidual (1/2) d s k=0)
     (hker : (balancedHessianOperator d s hs).ker=⊥) :
     ∃ v : ℝ → LatticeL2, AnalyticAt ℝ v (1/2) ∧ v (1/2)=0 ∧
       ∃ δ : ℝ, 0 < δ ∧ δ < 1/8 ∧ ∀ b : ℝ, |b-1/2| < δ →
         (∀ k, lineResidual b d (fun j => s j+v b j) k=0) ∧
         (∀ k, 0 < s k+v b k ∧ s k+v b k < 1) ∧
-        StrictAnti (fun k => s k+v b k) ∧
-        Filter.Tendsto (fun k => s k+v b k) Filter.atBot (nhds 1) ∧
-        Filter.Tendsto (fun k => s k+v b k) Filter.atTop (nhds 0) := by
+        StrictMono (fun k => s k+v b k) ∧
+        Filter.Tendsto (fun k => s k+v b k) Filter.atBot (nhds 0) ∧
+        Filter.Tendsto (fun k => s k+v b k) Filter.atTop (nhds 1) := by
   obtain ⟨v,hva,hv0,heq,_⟩ := Pinning.analytic_unique_branch hd hs hsum hstat hker
   obtain ⟨ρ,hρ,_,hnear⟩ := nearby_stationary_l2_front hd hstep hl hr
   have hsmall : ∀ᶠ b in nhds (1/2:ℝ), ‖v b‖ < ρ :=

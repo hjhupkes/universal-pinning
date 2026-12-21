@@ -1,4 +1,4 @@
-import Pinning.BalancedUnrestricted
+import Pinning.BalancedStationaryFront
 import Mathlib.Analysis.Normed.Lp.lpSpace
 
 set_option autoImplicit false
@@ -64,38 +64,37 @@ theorem balanced_l2_perturbation_summable {d : ℝ} (hd : 0 ≤ d) {s x : ℤ �
     space. The hypotheses are precisely the already checked front properties. -/
 theorem balanced_front_l2_action_minimum {d : ℝ} (hd : 0 ≤ d) {s : ℤ → ℝ}
     (hs : ∀ k, 0 ≤ s k ∧ s k ≤ 1) (hsum : Summable (balancedActionTerm d s))
-    (hl : Filter.Tendsto s Filter.atBot (nhds 1))
-    (hr : Filter.Tendsto s Filter.atTop (nhds 0))
-    (hmin : ∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 1) →
-      Filter.Tendsto v Filter.atTop (nhds 0) → Summable (balancedActionTerm d v) →
+    (hl : Filter.Tendsto s Filter.atBot (nhds 0))
+    (hr : Filter.Tendsto s Filter.atTop (nhds 1))
+    (hmin : ∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 0) →
+      Filter.Tendsto v Filter.atTop (nhds 1) → Summable (balancedActionTerm d v) →
       (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k)
     (x : ℤ → ℝ) (hx : Memℓp x 2) :
     Summable (balancedActionTerm d (fun k => s k+x k)) ∧
       (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d (fun k => s k+x k) k := by
   have hsumx := balanced_l2_perturbation_summable hd hs hsum hx
   have hx0 := real_l2_sequence_tendsto_cofinite_zero hx
-  have hleft : Filter.Tendsto (fun k => s k+x k) Filter.atBot (nhds 1) := by
+  have hleft : Filter.Tendsto (fun k => s k+x k) Filter.atBot (nhds 0) := by
     simpa using hl.add (hx0.mono_left Filter.atBot_le_cofinite)
-  have hright : Filter.Tendsto (fun k => s k+x k) Filter.atTop (nhds 0) := by
+  have hright : Filter.Tendsto (fun k => s k+x k) Filter.atTop (nhds 1) := by
     simpa using hr.add (hx0.mono_left Filter.atTop_le_cofinite)
   exact ⟨hsumx,hmin _ hleft hright hsumx⟩
 
 /-- Assembled form of the complete balanced variational-front lemma,
     including its affine Hilbert-space assertion. -/
 theorem exists_balanced_full_action_minimum {d : ℝ} (hd : 0 < d) :
-    ∃ s : ℤ → ℝ, (∀ k, 0 < s k ∧ s k < 1) ∧ Antitone s ∧
-      (∀ k, s (k+1) < s k) ∧ (∀ k, lineResidual (1/2) d s k=0) ∧
+    ∃ s : ℤ → ℝ, (∀ k, 0 < s k ∧ s k < 1) ∧ StrictMono s ∧ (∀ k, lineResidual (1/2) d s k=0) ∧
       Summable (balancedActionTerm d s) ∧ (∑' k, balancedActionTerm d s k) ≤ d/2 ∧
-      Filter.Tendsto s Filter.atBot (nhds 1) ∧ Filter.Tendsto s Filter.atTop (nhds 0) ∧
-      (∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 1) →
-        Filter.Tendsto v Filter.atTop (nhds 0) → Summable (balancedActionTerm d v) →
+      Filter.Tendsto s Filter.atBot (nhds 0) ∧ Filter.Tendsto s Filter.atTop (nhds 1) ∧
+      (∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 0) →
+        Filter.Tendsto v Filter.atTop (nhds 1) → Summable (balancedActionTerm d v) →
         (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k) ∧
       (∀ x : ℤ → ℝ, Memℓp x 2 →
         Summable (balancedActionTerm d (fun k => s k+x k)) ∧
         (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d (fun k => s k+x k) k) := by
-  obtain ⟨s,hr,hm,hstep,hstat,hsum,hbound,hl,hrgt,hmin⟩ :=
+  obtain ⟨s,hr,hm,hstat,hsum,hbound,hl,hrgt,hmin⟩ :=
     exists_unrestricted_balanced_stationary_front hd
-  exact ⟨s,hr,hm,hstep,hstat,hsum,hbound,hl,hrgt,hmin,
+  exact ⟨s,hr,hm,hstat,hsum,hbound,hl,hrgt,hmin,
     fun x hx => balanced_front_l2_action_minimum hd.le
       (fun k => ⟨(hr k).1.le,(hr k).2.le⟩) hsum hl hrgt hmin x hx⟩
 

@@ -37,25 +37,25 @@
   },
   {
     "label": "lem:normalized-min",
-    "statement_sha256": "158e4722f0d2c766c6bdd05215b5078bcf78ac5ba3d5eb56fd3bf8faf2f21217",
+    "statement_sha256": "392b97a46d46bfc82352d94cddd90ab5edd372adcc60f150b77caf3077c3b07e",
     "status": "checked declarations",
     "declarations": [
       "Pinning.normalized_minimizing_subsequence",
-      "Pinning.action_complement",
       "Pinning.Lattice.finite_ordered_balanced_action_end_states"
     ],
     "file": "Results/Lemma_3_1_AttainmentOfTheNormalizedMinimum.lean"
   },
   {
     "label": "lem:sorted-energy",
-    "statement_sha256": "149cd0e7114e6da9be62ece213e3687dc79a0e99268b92a7713778eefa88cca0",
+    "statement_sha256": "18e7edd7dee1d873cf1105516e1e7a25cfcf4b7324a02fce0824aafa10f0090b",
     "status": "checked declarations",
     "declarations": [
       "Pinning.sorted_segment",
+      "Pinning.sorted_competitor_placement",
       "Pinning.Lattice.finite_balanced_segment_bound",
       "Pinning.Lattice.finite_balanced_profile_action",
       "Pinning.Lattice.finite_balanced_profile_range",
-      "Pinning.Lattice.finite_balanced_profile_antitone",
+      "Pinning.Lattice.finite_balanced_profile_monotone",
       "Pinning.Lattice.finite_balanced_profile_end_states",
       "Pinning.Lattice.balanced_connection_crossing",
       "Pinning.Lattice.balanced_action_integer_translate"
@@ -69,8 +69,7 @@
     "declarations": [
       "Pinning.normalized_minimum_unrestricted",
       "Pinning.Lattice.ordered_balanced_real_action_minimum",
-      "Pinning.Lattice.ordered_balanced_minimum_unrestricted",
-      "Pinning.action_complement"
+      "Pinning.Lattice.ordered_balanced_minimum_unrestricted"
     ],
     "file": "Results/Lemma_3_4_TheUnrestrictedMinimum.lean"
   },

@@ -1,234 +1,93 @@
-import Pinning.BalancedAction
+import Pinning.BalancedUnrestricted
 
 set_option autoImplicit false
 noncomputable section
 namespace Pinning.Lattice
 
-theorem ordered_line_coordinate_update {u : ℤ → ℝ} (hm : Antitone u) (k : ℤ) {t : ℝ}
-    (ht : t ∈ Set.Icc (u (k+1)) (u (k-1))) : Antitone (Function.update u k t) := by
-  intro i j hij
-  by_cases hi : i=k
-  · subst i
-    by_cases hj : j=k
-    · subst j; rfl
-    · rw [Function.update_self,Function.update_of_ne hj]
-      exact (hm (show k+1 ≤ j by omega)).trans ht.1
-  · by_cases hj : j=k
-    · subst j
-      rw [Function.update_self,Function.update_of_ne hi]
-      exact ht.2.trans (hm (show i ≤ k-1 by omega))
-    · simpa only [Function.update_of_ne hi,Function.update_of_ne hj] using hm hij
-
-theorem balanced_coordinate_energy_difference {d : ℝ} {u : ℤ → ℝ}
-    (hsum : Summable (balancedActionTerm d u)) (k : ℤ) (t : ℝ) :
-    Summable (balancedActionTerm d (Function.update u k t)) ∧
-    (∑' j, balancedActionTerm d (Function.update u k t) j)-(∑' j, balancedActionTerm d u j)=
-      coordinateEnergy (1/2) d (u (k-1)) (u (k+1)) t-
-        coordinateEnergy (1/2) d (u (k-1)) (u (k+1)) (u k) := by
-  have hsame : ∀ j : ℤ, j ≠ k-1 → j ≠ k →
-      balancedActionTerm d (Function.update u k t) j=balancedActionTerm d u j := by
-    intro j hj hk
-    simp only [balancedActionTerm,Function.update_of_ne hk,
-      Function.update_of_ne (show j+1 ≠ k by omega)]
-  have hdiff : Summable (fun j => balancedActionTerm d (Function.update u k t) j-balancedActionTerm d u j) := by
-    apply summable_of_ne_finset_zero (s:={k-1,k})
-    intro j hj
-    have h1 : j ≠ k-1 := by simpa using fun h => hj (by simp [h])
-    have h2 : j ≠ k := by simpa using fun h => hj (by simp [h])
-    rw [hsame j h1 h2,sub_self]
-  have hu : Summable (balancedActionTerm d (Function.update u k t)) := by
-    convert hdiff.add hsum using 1
-    funext j
-    ring
-  refine ⟨hu,?_⟩
-  rw [← hu.tsum_sub hsum]
-  rw [tsum_eq_sum (s:={k-1,k}) (fun j hj => by
-    have h1 : j ≠ k-1 := by intro h; apply hj; simp [h]
-    have h2 : j ≠ k := by intro h; apply hj; simp [h]
-    rw [hsame j h1 h2,sub_self])]
-  rw [Finset.sum_pair (show k-1 ≠ k by omega)]
-  simp only [balancedActionTerm,balanced_well_potential_identity,coordinateEnergy,
-    show k-1+1=k by omega,Function.update_self,
-    Function.update_of_ne (show k-1 ≠ k by omega),Function.update_of_ne (show k+1 ≠ k by omega)]
-  ring
-
-theorem ordered_balanced_coordinate_minimum {d : ℝ} {u : ℤ → ℝ}
-    (hd : 0 ≤ d) (hur : ∀ k, 0 ≤ u k ∧ u k ≤ 1) (hum : Antitone u)
-    (hul : Filter.Tendsto u Filter.atBot (nhds 1))
-    (hurgt : Filter.Tendsto u Filter.atTop (nhds 0))
+/-- Varying one site of an unrestricted minimum gives the stationary equation there. -/
+theorem balanced_minimum_stationary {d : ℝ} {u : ℤ → ℝ}
+    (hl : Filter.Tendsto u Filter.atBot (nhds 0))
+    (hr : Filter.Tendsto u Filter.atTop (nhds 1))
     (hsum : Summable (balancedActionTerm d u))
-    (hmin : ∀ v : ℤ → ℝ, (∀ k, 0 ≤ v k ∧ v k ≤ 1) → Antitone v →
-      Filter.Tendsto v Filter.atBot (nhds 1) → Filter.Tendsto v Filter.atTop (nhds 0) →
-        balancedAction d u ≤ balancedAction d v) (k : ℤ) :
-    IsMinOn (coordinateEnergy (1/2) d (u (k-1)) (u (k+1)))
-      (Set.Icc (u (k+1)) (u (k-1))) (u k) := by
-  intro t ht
-  let v := Function.update u k t
-  have hvr : ∀ j, 0 ≤ v j ∧ v j ≤ 1 := by
-    intro j
-    by_cases hj : j=k
-    · subst j
-      simp only [v,Function.update_self]
-      exact ⟨(hur (k+1)).1.trans ht.1,ht.2.trans (hur (k-1)).2⟩
-    · simpa only [v,Function.update_of_ne hj] using hur j
-  have hvl : Filter.Tendsto v Filter.atBot (nhds 1) := hul.congr'
-    (Filter.eventually_atBot.mpr ⟨k-1,fun j hj => by
-      simp only [v,Function.update_of_ne (show j ≠ k by omega)]⟩)
-  have hvrgt : Filter.Tendsto v Filter.atTop (nhds 0) := hurgt.congr'
-    (Filter.eventually_atTop.mpr ⟨k+1,fun j hj => by
-      simp only [v,Function.update_of_ne (show j ≠ k by omega)]⟩)
-  obtain ⟨hvsum,hdiff⟩ := balanced_coordinate_energy_difference hsum k t
-  have hle := ENNReal.toReal_mono hvsum.tsum_ofReal_ne_top
-    (hmin v hvr (ordered_line_coordinate_update hum k ht) hvl hvrgt)
-  change (balancedAction d u).toReal ≤ (balancedAction d v).toReal at hle
-  rw [balanced_action_toReal hd,balanced_action_toReal hd] at hle
-  change coordinateEnergy (1/2) d (u (k-1)) (u (k+1)) (u k) ≤
-    coordinateEnergy (1/2) d (u (k-1)) (u (k+1)) t
-  linarith
+    (hmin : ∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 0) →
+      Filter.Tendsto v Filter.atTop (nhds 1) → Summable (balancedActionTerm d v) →
+      (∑' j, balancedActionTerm d u j) ≤ ∑' j, balancedActionTerm d v j)
+    (k : ℤ) : lineResidual (1/2) d u k = 0 := by
+  have hc : IsLocalMin (coordinateEnergy (1/2) d (u (k-1)) (u (k+1))) (u k) := by
+    apply Filter.Eventually.of_forall
+    intro t
+    let v := Function.update u k t
+    have hvl : Filter.Tendsto v Filter.atBot (nhds 0) := hl.congr'
+      (Filter.eventually_atBot.mpr ⟨k-1,fun j hj => by
+        simp only [v,Function.update_of_ne (show j ≠ k by omega)]⟩)
+    have hvr : Filter.Tendsto v Filter.atTop (nhds 1) := hr.congr'
+      (Filter.eventually_atTop.mpr ⟨k+1,fun j hj => by
+        simp only [v,Function.update_of_ne (show j ≠ k by omega)]⟩)
+    obtain ⟨hvsum,hdiff⟩ := balanced_coordinate_energy_difference hsum k t
+    have hle := sub_nonneg.mpr (hmin _ hvl hvr hvsum)
+    dsimp only [v] at hle
+    rw [hdiff] at hle
+    exact sub_nonneg.mp hle
+  exact neg_eq_zero.mp (hc.hasDerivAt_eq_zero (coordinateEnergy_derivative _ _ _ _ _))
 
-theorem ordered_balanced_coordinate_variational_inequality {d : ℝ} {u : ℤ → ℝ}
-    (hm : Antitone u)
-    (hmin : ∀ k, IsMinOn (coordinateEnergy (1/2) d (u (k-1)) (u (k+1)))
-      (Set.Icc (u (k+1)) (u (k-1))) (u k)) (k : ℤ) {t : ℝ}
-    (ht : t ∈ Set.Icc (u (k+1)) (u (k-1))) :
-    0 ≤ (-lineResidual (1/2) d u k)*(t-u k) := by
-  have hk : u k ∈ Set.Icc (u (k+1)) (u (k-1)) := ⟨hm (by omega),hm (by omega)⟩
-  have htan := sub_mem_posTangentConeAt_of_segment_subset
-    ((convex_Icc (𝕜:=ℝ) (u (k+1)) (u (k-1))).segment_subset hk ht)
-  have h := (hmin k).isLocalMinOn.hasFDerivWithinAt_nonneg
-    (coordinateEnergy_derivative (1/2) d (u (k-1)) (u (k+1)) (u k)).hasFDerivAt.hasFDerivWithinAt htan
-  simpa only [ContinuousLinearMap.toSpanSingleton_apply,smul_eq_mul,mul_comm,lineResidual] using h
-
-theorem antitone_level_left_endpoint {u : ℤ → ℝ} {c : ℝ} (hm : Antitone u)
-    (hl : Filter.Tendsto u Filter.atBot (nhds 1)) (hc : c < 1)
-    (k : ℤ) (hk : u k=c) :
-    ∃ L : ℤ, L ≤ k ∧ u L=c ∧ c < u (L-1) := by
-  obtain ⟨N,hN⟩ := Filter.eventually_atBot.mp (hl.eventually (eventually_gt_nhds hc))
-  obtain ⟨L,hL,hleast⟩ := Int.exists_least_of_bdd (P:=fun j => u j ≤ c)
-    ⟨N,by
-      intro j hj
-      by_contra hn
-      have h := hN j (by omega)
-      linarith⟩ ⟨k,hk.le⟩
-  have hLk : L ≤ k := hleast k hk.le
-  have he : u L=c := le_antisymm hL (by simpa only [hk] using hm hLk)
-  refine ⟨L,hLk,he,?_⟩
-  by_contra hn
-  have h := hleast (L-1) (le_of_not_gt hn)
-  omega
-
-theorem antitone_level_right_endpoint {u : ℤ → ℝ} {c : ℝ} (hm : Antitone u)
-    (hr : Filter.Tendsto u Filter.atTop (nhds 0)) (hc : 0 < c)
-    (k : ℤ) (hk : u k=c) :
-    ∃ R : ℤ, k ≤ R ∧ u R=c ∧ u (R+1) < c := by
-  obtain ⟨N,hN⟩ := Filter.eventually_atTop.mp (hr.eventually (eventually_lt_nhds hc))
-  obtain ⟨R,hR,hgreatest⟩ := Int.exists_greatest_of_bdd (P:=fun j => c ≤ u j)
-    ⟨N,by
-      intro j hj
-      by_contra hn
-      have h := hN j (by omega)
-      linarith⟩ ⟨k,hk.ge⟩
-  have hkR : k ≤ R := hgreatest k hk.ge
-  have he : u R=c := le_antisymm (by simpa only [hk] using hm hkR) hR
-  refine ⟨R,hkR,he,?_⟩
-  by_contra hn
-  have h := hgreatest (R+1) (le_of_not_gt hn)
-  omega
-
-theorem ordered_variation_left_residual_nonpos {d : ℝ} {u : ℤ → ℝ} (hm : Antitone u)
-    (hvi : ∀ k t, t ∈ Set.Icc (u (k+1)) (u (k-1)) →
-      0 ≤ (-lineResidual (1/2) d u k)*(t-u k)) (k : ℤ) (hk : u k < u (k-1)) :
-    lineResidual (1/2) d u k ≤ 0 := by
-  have h := hvi k (u (k-1)) ⟨hm (by omega),le_rfl⟩
-  by_contra hn
-  have hneg := mul_neg_of_neg_of_pos (neg_neg_of_pos (lt_of_not_ge hn)) (sub_pos.mpr hk)
-  exact (not_lt_of_ge h) hneg
-
-theorem ordered_variation_right_residual_nonneg {d : ℝ} {u : ℤ → ℝ} (hm : Antitone u)
-    (hvi : ∀ k t, t ∈ Set.Icc (u (k+1)) (u (k-1)) →
-      0 ≤ (-lineResidual (1/2) d u k)*(t-u k)) (k : ℤ) (hk : u (k+1) < u k) :
-    0 ≤ lineResidual (1/2) d u k := by
-  have h := hvi k (u (k+1)) ⟨le_rfl,hm (by omega)⟩
-  by_contra hn
-  have hneg := mul_neg_of_pos_of_neg (neg_pos.mpr (lt_of_not_ge hn)) (sub_neg.mpr hk)
-  exact (not_lt_of_ge h) hneg
-
-theorem ordered_balanced_minimizer_strict_range {d : ℝ} {u : ℤ → ℝ}
-    (hd : 0 < d) (hu : ∀ k, 0 ≤ u k ∧ u k ≤ 1) (hm : Antitone u)
-    (hl : Filter.Tendsto u Filter.atBot (nhds 1))
-    (hr : Filter.Tendsto u Filter.atTop (nhds 0))
-    (hvi : ∀ k t, t ∈ Set.Icc (u (k+1)) (u (k-1)) →
-      0 ≤ (-lineResidual (1/2) d u k)*(t-u k)) : ∀ k, 0 < u k ∧ u k < 1 := by
+/-- If one forward difference vanishes, both adjacent differences vanish.
+    Propagating the equality contradicts the distinct limits. -/
+theorem stationary_monotone_strict {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
+    (hm : Monotone u) (hl : Filter.Tendsto u Filter.atBot (nhds 0))
+    (hr : Filter.Tendsto u Filter.atTop (nhds 1))
+    (hs : ∀ j, lineResidual (1/2) d u j = 0) : StrictMono u := by
+  apply strictMono_int_of_lt_succ
   intro k
-  constructor
-  · by_contra hn
-    have hk : u k=0 := le_antisymm (le_of_not_gt hn) (hu k).1
-    obtain ⟨L,_,hL,hprev⟩ := antitone_level_left_endpoint hm hl (by norm_num) k hk
-    have hnext : u (L+1)=0 := le_antisymm (by simpa only [hL] using hm (show L ≤ L+1 by omega)) (hu _).1
-    have hres := ordered_variation_left_residual_nonpos hm hvi L (by simpa only [hL] using hprev)
-    simp only [lineResidual,stationaryResidual,hL,hnext,f,zero_mul,mul_zero,sub_zero,add_zero] at hres
-    exact (not_le_of_gt (mul_pos hd hprev)) hres
-  · by_contra hn
-    have hk : u k=1 := le_antisymm (hu k).2 (le_of_not_gt hn)
-    obtain ⟨R,_,hR,hnext⟩ := antitone_level_right_endpoint hm hr (by norm_num) k hk
-    have hprev : u (R-1)=1 := le_antisymm (hu _).2 (by simpa only [hR] using hm (show R-1 ≤ R by omega))
-    have hres := ordered_variation_right_residual_nonneg hm hvi R (by simpa only [hR] using hnext)
-    have he : lineResidual (1/2) d u R=d*(u (R+1)-1) := by
-      simp only [lineResidual,stationaryResidual,hR,hprev,f,sub_self,mul_zero]
-      ring
-    rw [he] at hres
-    exact (not_lt_of_ge hres) (mul_neg_of_pos_of_neg hd (sub_neg.mpr hnext))
+  apply lt_of_le_of_ne (hm (by omega))
+  intro he
+  have propagate (j : ℤ) (hj : u j = u (j+1)) :
+      u (j-1) = u j ∧ u (j+1) = u (j+1+1) := by
+    have h₀ := hs j
+    have h₁ := hs (j+1)
+    dsimp only [lineResidual,stationaryResidual] at h₀ h₁
+    rw [show j+1-1=j by omega, ← hj] at h₁
+    rw [← hj] at h₀
+    have hzero : d * ((u j-u (j-1)) + (u (j+1+1)-u j)) = 0 := by linarith
+    have hz := (mul_eq_zero.mp hzero).resolve_left hd.ne'
+    have hprev := hm (show j-1 ≤ j by omega)
+    have hnext := hm (show j ≤ j+1+1 by omega)
+    constructor <;> linarith
+  have hconst (j : ℤ) : u j = u k ∧ u j = u (j+1) := by
+    induction j using Int.inductionOn' (b := k) with
+    | zero => exact ⟨rfl,he⟩
+    | succ i _ ih => exact ⟨ih.2.symm.trans ih.1,(propagate i ih.2).2⟩
+    | pred i _ ih =>
+      have hp := (propagate i ih.2).1
+      exact ⟨hp.trans ih.1,by simpa using hp⟩
+  have hc : u = fun _ => u k := funext fun j => (hconst j).1
+  rw [hc] at hl hr
+  exact zero_ne_one ((tendsto_nhds_unique hl tendsto_const_nhds).trans
+    (tendsto_nhds_unique hr tendsto_const_nhds).symm)
 
-theorem ordered_balanced_minimizer_strict_step {d : ℝ} {u : ℤ → ℝ}
-    (hd : 0 < d) (hu : ∀ k, 0 < u k ∧ u k < 1) (hm : Antitone u)
-    (hl : Filter.Tendsto u Filter.atBot (nhds 1))
-    (hr : Filter.Tendsto u Filter.atTop (nhds 0))
-    (hvi : ∀ k t, t ∈ Set.Icc (u (k+1)) (u (k-1)) →
-      0 ≤ (-lineResidual (1/2) d u k)*(t-u k)) : ∀ k, u (k+1) < u k := by
-  intro k
-  by_contra hn
-  have he : u (k+1)=u k := le_antisymm (hm (by omega)) (le_of_not_gt hn)
-  obtain ⟨L,hLk,hL,hprev⟩ := antitone_level_left_endpoint hm hl (hu k).2 k rfl
-  obtain ⟨R,hkR,hR,hnext⟩ := antitone_level_right_endpoint hm hr (hu k).1 (k+1) he
-  have hLn : u (L+1)=u k := le_antisymm
-    (by simpa only [hL] using hm (show L ≤ L+1 by omega))
-    (by simpa only [he] using hm (show L+1 ≤ k+1 by omega))
-  have hRp : u (R-1)=u k := le_antisymm
-    (hm (show k ≤ R-1 by omega))
-    (by simpa only [hR] using hm (show R-1 ≤ R by omega))
-  have hresL := ordered_variation_left_residual_nonpos hm hvi L (by simpa only [hL] using hprev)
-  have hresR := ordered_variation_right_residual_nonneg hm hvi R (by simpa only [hR] using hnext)
-  have hgap := mul_pos hd (show 0 < u (L-1)-u (R+1) by linarith)
-  simp only [lineResidual,stationaryResidual,hL,hLn] at hresL
-  simp only [lineResidual,stationaryResidual,hR,hRp] at hresR
-  nlinarith
-
-/-- A minimum among ordered connections already satisfies every stationary
-    equation; this conclusion does not presume unrestricted minimality. -/
-theorem exists_balanced_stationary_front {d : ℝ} (hd : 0 < d) :
-    ∃ s : ℤ → ℝ, (∀ k, 0 < s k ∧ s k < 1) ∧ Antitone s ∧
-      (∀ k, s (k+1) < s k) ∧ (∀ k, lineResidual (1/2) d s k=0) ∧
+/-- The balanced minimum is an increasing stationary front. -/
+theorem exists_unrestricted_balanced_stationary_front {d : ℝ} (hd : 0 < d) :
+    ∃ s : ℤ → ℝ, (∀ k, 0 < s k ∧ s k < 1) ∧ StrictMono s ∧
+      (∀ k, lineResidual (1/2) d s k=0) ∧
       Summable (balancedActionTerm d s) ∧ (∑' k, balancedActionTerm d s k) ≤ d/2 ∧
-      Filter.Tendsto s Filter.atBot (nhds 1) ∧ Filter.Tendsto s Filter.atTop (nhds 0) ∧
-      (∀ v : ℤ → ℝ, (∀ k, 0 ≤ v k ∧ v k ≤ 1) → Antitone v →
-        Filter.Tendsto v Filter.atBot (nhds 1) → Filter.Tendsto v Filter.atTop (nhds 0) →
-        Summable (balancedActionTerm d v) →
-          (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k) := by
+      Filter.Tendsto s Filter.atBot (nhds 0) ∧ Filter.Tendsto s Filter.atTop (nhds 1) ∧
+      (∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 0) →
+        Filter.Tendsto v Filter.atTop (nhds 1) → Summable (balancedActionTerm d v) →
+        (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k) := by
   obtain ⟨s,hs,hsum,hbound,hl,hr,hmin⟩ := exists_ordered_global_balanced_minimizer hd.le
-  have hcm := ordered_balanced_coordinate_minimum hd.le hs.1 hs.2.1 hl hr hsum hmin
-  have hvi : ∀ k t, t ∈ Set.Icc (s (k+1)) (s (k-1)) →
-      0 ≤ (-lineResidual (1/2) d s k)*(t-s k) :=
-    fun k _ ht => ordered_balanced_coordinate_variational_inequality hs.2.1 hcm k ht
-  have hstrict := ordered_balanced_minimizer_strict_range hd hs.1 hs.2.1 hl hr hvi
-  have hstep := ordered_balanced_minimizer_strict_step hd hstrict hs.2.1 hl hr hvi
-  refine ⟨s,hstrict,hs.2.1,hstep,?_,hsum,hbound,hl,hr,?_⟩
-  · intro k
-    apply le_antisymm (ordered_variation_left_residual_nonpos hs.2.1 hvi k ?_)
-      (ordered_variation_right_residual_nonneg hs.2.1 hvi k (hstep k))
-    simpa only [sub_add_cancel] using hstep (k-1)
-  · intro v hvr hvm hvl hvrgt hvsum
-    have h := ENNReal.toReal_mono hvsum.tsum_ofReal_ne_top (hmin v hvr hvm hvl hvrgt)
-    change (balancedAction d s).toReal ≤ (balancedAction d v).toReal at h
+  have hfree : ∀ v : ℤ → ℝ, Filter.Tendsto v Filter.atBot (nhds 0) →
+      Filter.Tendsto v Filter.atTop (nhds 1) → Summable (balancedActionTerm d v) →
+      (∑' k, balancedActionTerm d s k) ≤ ∑' k, balancedActionTerm d v k := by
+    intro v hvl hvr hvsum
+    apply ordered_balanced_minimum_unrestricted hd.le _ hvl hvr hvsum
+    intro q hq hqm hql hqr hqsum
+    have h := ENNReal.toReal_mono hqsum.tsum_ofReal_ne_top (hmin q hq hqm hql hqr)
+    change (balancedAction d s).toReal ≤ (balancedAction d q).toReal at h
     simpa only [balanced_action_toReal hd.le] using h
+  have hstat := balanced_minimum_stationary hl hr hsum hfree
+  have hstrict := stationary_monotone_strict hd hs.2.1 hl hr hstat
+  refine ⟨s,?_,hstrict,hstat,hsum,hbound,hl,hr,hfree⟩
+  intro k
+  exact ⟨(hs.1 (k-1)).1.trans_lt (hstrict (by omega)),
+    (hstrict (show k < k+1 by omega)).trans_le (hs.1 (k+1)).2⟩
 
 end Pinning.Lattice

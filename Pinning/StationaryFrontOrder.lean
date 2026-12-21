@@ -89,49 +89,59 @@ theorem line_state_reflection (a d : ℝ) (u : ℤ → ℝ) (k : ℤ) :
   congr 2
   ring
 
-/-- Range and strict range follow from the actual equations and far
-    fields; no a priori range bound or spatial monotonicity is assumed. -/
+theorem line_space_state_reflection (a d : ℝ) (u : ℤ → ℝ) (k : ℤ) :
+    lineResidual (1-a) d (fun j => 1-u (-j)) k= -lineResidual a d u (-k) := by
+  rw [line_state_reflection]
+  congr 1
+  dsimp [lineResidual,stationaryResidual]
+  rw [show -(k-1)= -k+1 by omega,show -(k+1)= -k-1 by omega]
+  ring
+
+/-- The two end limits and stationarity imply strict range. -/
 theorem stationary_line_strict_range {a d : ℝ} {u : ℤ → ℝ}
     (ha : 0 < a) (ha1 : a < 1) (hd : 0 < d)
-    (hl : Filter.Tendsto u Filter.atBot (nhds 1))
-    (hr : Filter.Tendsto u Filter.atTop (nhds 0))
+    (hl : Filter.Tendsto u Filter.atBot (nhds 0))
+    (hr : Filter.Tendsto u Filter.atTop (nhds 1))
     (hs : ∀ k, lineResidual a d u k=0) : ∀ k, 0 < u k ∧ u k < 1 := by
-  have hu := stationary_line_nonnegative ha.le hd (by norm_num) le_rfl hl hr hs
-  have hvL : Filter.Tendsto (fun j => 1-u j) Filter.atBot (nhds 0) := by
-    simpa using (tendsto_const_nhds (x:=(1:ℝ))).sub hl
-  have hvR : Filter.Tendsto (fun j => 1-u j) Filter.atTop (nhds 1) := by
-    simpa using (tendsto_const_nhds (x:=(1:ℝ))).sub hr
-  have hvS : ∀ k, lineResidual (1-a) d (fun j => 1-u j) k=0 := by
+  have hu := stationary_line_nonnegative ha.le hd le_rfl (by norm_num) hl hr hs
+  have hvL : Filter.Tendsto (fun j => 1-u (-j)) Filter.atBot (nhds 0) := by
+    simpa [Function.comp_def] using
+      (tendsto_const_nhds (x:=(1:ℝ))).sub (hr.comp Filter.tendsto_neg_atBot_atTop)
+  have hvR : Filter.Tendsto (fun j => 1-u (-j)) Filter.atTop (nhds 1) := by
+    simpa [Function.comp_def] using
+      (tendsto_const_nhds (x:=(1:ℝ))).sub (hl.comp Filter.tendsto_neg_atTop_atBot)
+  have hvS : ∀ k, lineResidual (1-a) d (fun j => 1-u (-j)) k=0 := by
     intro k
-    rw [line_state_reflection,hs,neg_zero]
+    rw [line_space_state_reflection,hs,neg_zero]
   have hv := stationary_line_nonnegative (by linarith : 0 ≤ 1-a) hd le_rfl
     (by norm_num) hvL hvR hvS
-  obtain ⟨L,hL⟩ := Filter.eventually_atBot.mp
-    (hl.eventually (eventually_gt_nhds (by norm_num : (0:ℝ)<1)))
+  obtain ⟨L,hL⟩ := Filter.eventually_atTop.mp
+    (hr.eventually (eventually_gt_nhds (by norm_num : (0:ℝ)<1)))
   obtain ⟨R,hR⟩ := Filter.eventually_atTop.mp
     (hvR.eventually (eventually_gt_nhds (by norm_num : (0:ℝ)<1)))
   have hp := stationary_nonnegative_line_positive hd hu hs ⟨L,hL L le_rfl⟩
   have hq := stationary_nonnegative_line_positive hd hv hvS ⟨R,hR R le_rfl⟩
   intro k
-  exact ⟨hp k,by linarith [hq k]⟩
+  have h := hq (-k)
+  simp only [neg_neg] at h
+  exact ⟨hp k,by linarith⟩
 
-/-- A stationary low-state tail is strictly decreasing. Boundedness
-    and strict discrete convexity suffice; no stable-manifold theorem is used. -/
-theorem stationary_low_tail_strict_step {a d : ℝ} {u : ℤ → ℝ} {N : ℤ}
+/-- Above the threshold, strict concavity gives strict increase on the right tail. -/
+theorem stationary_high_tail_strict_step {a d : ℝ} {u : ℤ → ℝ} {N : ℤ}
     (hd : 0 < d) (hu : ∀ k, 0 < u k ∧ u k < 1)
-    (hs : ∀ k, lineResidual a d u k=0) (ht : ∀ k ≥ N, u k < a)
-    {k : ℤ} (hk : N ≤ k) : u (k+1) < u k := by
-  have hf : ∀ j ≥ N, f a (u j) < 0 := by
+    (hs : ∀ k, lineResidual a d u k=0) (ht : ∀ k ≥ N, a < u k)
+    {k : ℤ} (hk : N ≤ k) : u k < u (k+1) := by
+  have hf : ∀ j ≥ N, 0 < f a (u j) := by
     intro j hj
-    exact mul_neg_of_pos_of_neg (weight_pos (hu j).1 (hu j).2) (sub_neg.mpr (ht j hj))
-  have hm : Monotone (fun n : ℕ => 1-u (k+(n:ℤ))) := by
+    exact mul_pos (weight_pos (hu j).1 (hu j).2) (sub_pos.mpr (ht j hj))
+  have hm : Monotone (fun n : ℕ => u (k+(n:ℤ))) := by
     apply concave_nat_sequence_monotone
-    · intro n; exact (sub_pos.mpr (hu _).2).le
+    · intro n; exact (hu _).1.le
     · intro n
       have heq := hs (k+(n:ℤ)+1)
       have hn : N ≤ k+(n:ℤ)+1 := by omega
       have hsign := hf (k+(n:ℤ)+1) hn
-      have hcurv : 0 < u (k+(n:ℤ))-2*u (k+(n:ℤ)+1)+u (k+(n:ℤ)+2) := by
+      have hcurv : u (k+(n:ℤ))-2*u (k+(n:ℤ)+1)+u (k+(n:ℤ)+2) < 0 := by
         dsimp [lineResidual,stationaryResidual] at heq
         rw [show k+(n:ℤ)+1-1=k+(n:ℤ) by omega,
           show k+(n:ℤ)+1+1=k+(n:ℤ)+2 by omega] at heq
@@ -148,30 +158,22 @@ theorem stationary_low_tail_strict_step {a d : ℝ} {u : ℤ → ℝ} {N : ℤ}
   rw [show k+1-1=k by omega,show k+1+1=k+2 by omega] at heq
   have hsign := hf (k+1) (by omega)
   by_contra hnot
-  have hh : u k ≤ u (k+1) := le_of_not_gt hnot
+  have hh : u (k+1) ≤ u k := le_of_not_gt hnot
   nlinarith
 
-theorem line_space_state_reflection (a d : ℝ) (u : ℤ → ℝ) (k : ℤ) :
-    lineResidual (1-a) d (fun j => 1-u (-j)) k= -lineResidual a d u (-k) := by
-  rw [line_state_reflection]
-  congr 1
-  dsimp [lineResidual,stationaryResidual]
-  rw [show -(k-1)= -k+1 by omega,show -(k+1)= -k-1 by omega]
-  ring
-
-/-- Reflecting both state and space proves the high-state tail statement. -/
-theorem stationary_high_tail_strict_step {a d : ℝ} {u : ℤ → ℝ} {N : ℤ}
+/-- Reflecting both state and space proves the low-state tail statement. -/
+theorem stationary_low_tail_strict_step {a d : ℝ} {u : ℤ → ℝ} {N : ℤ}
     (hd : 0 < d) (hu : ∀ k, 0 < u k ∧ u k < 1)
-    (hs : ∀ k, lineResidual a d u k=0) (ht : ∀ k ≤ N, a < u k)
-    {k : ℤ} (hk : k < N) : u (k+1) < u k := by
+    (hs : ∀ k, lineResidual a d u k=0) (ht : ∀ k ≤ N, u k < a)
+    {k : ℤ} (hk : k < N) : u k < u (k+1) := by
   let w : ℤ → ℝ := fun j => 1-u (-j)
   have hw : ∀ j, 0 < w j ∧ w j < 1 := by
     intro j; dsimp [w]; constructor <;> linarith [(hu (-j)).1,(hu (-j)).2]
   have hws : ∀ j, lineResidual (1-a) d w j=0 := by
     intro j; rw [line_space_state_reflection,hs,neg_zero]
-  have hwt : ∀ j ≥ -N, w j < 1-a := by
+  have hwt : ∀ j ≥ -N, 1-a < w j := by
     intro j hj; dsimp [w]; linarith [ht (-j) (by omega)]
-  have hh := stationary_low_tail_strict_step hd hw hws hwt
+  have hh := stationary_high_tail_strict_step hd hw hws hwt
     (k:= -k-1) (by omega)
   dsimp [w] at hh
   rw [show -k-1+1= -k by omega,neg_neg,show -(-k-1)=k+1 by omega] at hh

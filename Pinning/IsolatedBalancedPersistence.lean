@@ -11,9 +11,9 @@ namespace Pinning.Lattice
 theorem isolated_balanced_lattice_pinning {d : ℝ} (hd : 0 < d)
     {s : ℤ → ℝ} (hs : ∀ k, 0 ≤ s k ∧ s k ≤ 1)
     (hsum : Summable (balancedActionTerm d s))
-    (hstep : ∀ k, s (k+1) < s k)
-    (hl : Filter.Tendsto s Filter.atBot (nhds 1))
-    (hr : Filter.Tendsto s Filter.atTop (nhds 0))
+    (hstep : ∀ k, s k < s (k+1))
+    (hl : Filter.Tendsto s Filter.atBot (nhds 0))
+    (hr : Filter.Tendsto s Filter.atTop (nhds 1))
     (hstat : ∀ k, lineResidual (1/2) d s k=0)
     (hmin : ∀ v : LatticeL2, (∑' k, balancedActionTerm d s k) ≤
       ∑' k, balancedActionTerm d (fun j => s j+v j) k)
@@ -22,9 +22,9 @@ theorem isolated_balanced_lattice_pinning {d : ℝ} (hd : 0 < d)
     ∃ η : ℝ, 0 < η ∧ η < 1/8 ∧ ∀ b : ℝ, |b-1/2| < η →
       ∃ v : LatticeL2,
         (∀ k, lineResidual b d (fun j => s j+v j) k=0) ∧
-        (∀ k, 0 < s k+v k ∧ s k+v k < 1) ∧ StrictAnti (fun k => s k+v k) ∧
-        Filter.Tendsto (fun k => s k+v k) Filter.atBot (nhds 1) ∧
-        Filter.Tendsto (fun k => s k+v k) Filter.atTop (nhds 0) := by
+        (∀ k, 0 < s k+v k ∧ s k+v k < 1) ∧ StrictMono (fun k => s k+v k) ∧
+        Filter.Tendsto (fun k => s k+v k) Filter.atBot (nhds 0) ∧
+        Filter.Tendsto (fun k => s k+v k) Filter.atTop (nhds 1) := by
   by_cases hn : (balancedHessianOperator d s hs).ker=⊥
   · obtain ⟨v,_hva,_hv0,δ,hδ,hδsmall,hv⟩ :=
       nondegenerate_balanced_lattice_branch hd hs hsum hstep hl hr hstat hn

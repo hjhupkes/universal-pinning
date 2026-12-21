@@ -1,3 +1,4 @@
+import Definitions
 import Results.Theorem_1_1_PositivePinningWidth
 import Results.Proposition_2_1_ABalancedMinimum
 import Results.Proposition_2_3_BalancedStationaryIsolation
