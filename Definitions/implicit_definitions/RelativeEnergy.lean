@@ -6,16 +6,34 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice
 
-/- Section 5. Lean uses the full parameter b = 1/2 + α.
-   The paper's primitive B is written out in the checks below. -/
+/-
+Manuscript, Section 5
+
+Write $a=1/2+\alpha$ and $u=u^*+w$ with
+$w\in\ell^2$. Denoting $(\Delta_\Z v)_i=v_{i+1}-2v_i+v_{i-1}$,
+we can write \eqref{eq:stationary} as $\mathcal G(w;\alpha)=0$ in
+$\ell^2$, where the map $\mathcal G:\ell^2\times\R\to\ell^2$ is given by
+\begin{equation}\label{eq:analyticmap}
+ \mathcal G(w;\alpha)=-d\Delta_\Z(u^*+w)+V'(u^*+w)
+                 +\alpha(u^*+w)(1-u^*-w).
+\end{equation}
+Since $u^*$ solves \eqref{eq:stationary} with $a=1/2$, $\mathcal G(0;0)=0$. The map $\mathcal G$ is the gradient in $w$ of the relative energy
+\begin{equation}\label{eq:relativeenergy}
+ \renergy(w;\alpha)=\energy(u^*+w)-\energy(u^*)
+ +\alpha\sum_{i\in\Z}\big[B(u_i^*+w_i)-B(u_i^*)\big],
+ \qquad B(s)=\frac{s^2}{2}-\frac{s^3}{3}.
+\end{equation}
+
+Lean uses b = 1/2 + α for the full parameter a and u for the reference profile u*.
+-/
 
 theorem parameter_shift (s α : ℝ) :
     -potential (1/2 + α) s = balancedWell s + α * (s^2/2 - s^3/3) := by
   unfold potential balancedWell
   ring
 
-/-- The infinite relative action agrees with the difference of balanced
-    energies plus the variation of B, for every square-summable perturbation. -/
+/-- Lean expands the relative energy Υ(w; α) using the balanced energy
+    and the sum of the differences of B weighted by α. -/
 theorem relative_energy {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
     (hu : ∀ i, 0 ≤ u i ∧ u i ≤ 1) (hs : Summable (balancedActionTerm d u))
     (w : LatticeL2) (α : ℝ) :
@@ -36,7 +54,7 @@ theorem relative_energy {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
   dsimp only [relativeActionTerm, potential, B]
   ring
 
-/-- The sign convention for the gradient and the stationary equation. -/
+/-- The gradient 𝒢(w; α) in (5.1) is the negative stationary residual. -/
 theorem relative_gradient {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
     (hu : ∀ i, 0 ≤ u i ∧ u i ≤ 1) (hs : Summable (balancedActionTerm d u))
     (w : LatticeL2) (α : ℝ) (i : ℤ) :

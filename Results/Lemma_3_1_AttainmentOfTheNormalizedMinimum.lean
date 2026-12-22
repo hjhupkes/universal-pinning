@@ -1,11 +1,11 @@
 /-
-Lemma 3.1. Attainment of the minimum on M_d
+Lemma 3.1. Attainment of the minimum on $\mathcal{M}$
 Manuscript label: lem:normalized-min
 
-\begin{lemma}[Attainment of the minimum on $\mathcal M_d$]\label{lem:normalized-min}
-Every minimizing sequence for $\mathcal E_d$ on $\mathcal M_d$ has a
-subsequence converging pointwise to some $u^*\in\mathcal M_d$ with
-$\mathcal E_d(u^*)=m$.
+\begin{lemma}[Attainment of the minimum on $\mathcal{M}$]\label{lem:normalized-min}
+Every minimizing sequence for $\energy$ on $\mathcal{M}$ has a
+subsequence converging pointwise to some $u^*\in\mathcal{M}$ with
+$\energy(u^*)=m$.
 \end{lemma}
 -/
 

@@ -6,13 +6,45 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice Pinning.Series
 
-/- Section 4. The spatial map at balance and the stable and unstable curves. -/
+/-
+Manuscript, Section 4
+
+At $a=1/2$, the stationary problem \eqref{eq:stationary} can be written as
+\[
+    u_{i+1}=2u_i-u_{i-1}-h^2 g(u_i;1/2),\qquad h=d^{-1/2}.
+\]
+Thus the pairs $p_i=(u_{i-1},u_i)$ satisfy the two-dimensional recursion
+$p_{i+1}=F(p_i)$, where
+\begin{equation}\label{eq:map}
+ \begin{aligned}
+ F(\xi_1,\xi_2)&=\big(\xi_2,2\xi_2-\xi_1-h^2g(\xi_2;1/2)\big),\\
+ F^{-1}(\xi_1,\xi_2)&=\big(2\xi_1-\xi_2-h^2g(\xi_1;1/2),\xi_1\big).
+ \end{aligned}
+\end{equation}
+
+Manuscript, Section 4.1
+
+\begin{equation}\label{eq:parameters}
+ \rho=e^{-\delta}\in(0,1),\text{ with}\quad\delta=2\arsinh\frac{h}{2\sqrt2},\text{ i.e. }
+  h^2=4(\cosh\delta-1).
+\end{equation}
+
+\begin{equation}\label{eq:pathway-dynamics}
+ F S(s)=S(\rho s),\qquad F T(t)=T(\rho^{-1}t),\qquad
+ S(0)=(1,1),\quad T(0)=(0,0).
+\end{equation}
+
+\begin{equation}\label{eq:pathway-curves}
+ S(s)=\big(1-Q(s),1-Q(\rho s)\big),\qquad
+ T(t)=\big(Q(\rho t),Q(t)\big).
+\end{equation}
+-/
 
 theorem mesh_parameter {d : ℝ} (hd : 0 < d) :
     (Real.sqrt d⁻¹)^2 * d = 1 := by
   rw [Real.sq_sqrt (inv_nonneg.mpr hd.le), inv_mul_cancel₀ hd.ne']
 
-/-- The paper labels each pair by its second site. -/
+/-- The pair pᵢ = (uᵢ₋₁, uᵢ) is complexSequencePair u (i-1) in Lean. -/
 theorem orbit_pair (u : ℤ → ℝ) (i : ℤ) :
     complexSequencePair u (i-1) = ((u (i-1) : ℂ), (u i : ℂ)) := by
   simp [complexSequencePair]

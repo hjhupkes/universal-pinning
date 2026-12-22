@@ -1,12 +1,12 @@
 /-
 Lemma 4.2. Entire parametrizations
-Manuscript label: prop:entire-curves
+Manuscript label: lem:entire-curves
 
-\begin{lemma}[Entire parametrizations]\label{prop:entire-curves}
-The series $Q$ converges on $\C$ and defines an entire function, real
-on the real axis, with $Q(0)=0$, $Q'(0)=1$, and
+\begin{lemma}[Entire parametrizations]\label{lem:entire-curves}
+The series $Q$ converges on $\C$ and defines an entire function that
+is real on the real axis. It satisfies $Q(0)=0$, $Q'(0)=1$ and
 \begin{equation}\label{eq:functional}
- Q(s/\rho)=2Q(s)-Q(\rho s)-h^2g(Q(s);1/2).
+ Q(\rho^{-1}s)-2Q(s)+Q(\rho s)+h^2g(Q(s);1/2)=0.
 \end{equation}
 The maps $S,T:\C\to\C^2$ in \eqref{eq:pathway-curves} are entire
 and satisfy \eqref{eq:pathway-dynamics} for all complex parameters.

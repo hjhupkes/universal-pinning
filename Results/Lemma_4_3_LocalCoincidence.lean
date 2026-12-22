@@ -4,16 +4,16 @@ Manuscript label: lem:local-coincidence
 
 \begin{lemma}[Local coincidence]\label{lem:local-coincidence}
 The set $U$ is open, $0\notin U$, and there is a unique holomorphic
-map $H:U\to\C\setminus\{0\}$ such that $S=T\circ H$ on $U$.
+map $\hol:U\to\C\setminus\{0\}$ such that $S=T\circ \hol$ on $U$.
 It satisfies the equivariance relations
 \begin{equation}\label{eq:overlap-scaling}
- \rho U=U,\qquad H(\rho s)=\rho^{-1}H(s)\quad(s\in U).
+ \rho U=U,\qquad \hol(\rho s)=\rho^{-1}\hol(s),\qquad s\in U.
 \end{equation}
-Suppose $(s_j,t_j)\to(s_*,t_*)$ in $\C^2$, the $s_j$ are distinct,
-and $S(s_j)=T(t_j)$ for every $j$. Then $s_*\in U$ and $H(s_*)=t_*$.
+Suppose that $(s_j,t_j)\to(s_*,t_*)$ in $\C^2$, the $s_j$ are distinct,
+and $S(s_j)=T(t_j)$ for every $j$. Then $s_*\in U$ and $\hol(s_*)=t_*$.
 In particular,
 \begin{equation}\label{eq:overlap-escape}
- |H(s)|\longrightarrow\infty
+ |\hol(s)|\longrightarrow\infty
  \qquad\text{as }s\in U\text{ tends to any }s_*\in\partial U.
 \end{equation}
 \end{lemma}

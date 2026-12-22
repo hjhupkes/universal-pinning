@@ -6,7 +6,35 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice
 
-/- Section 2. Energy, admissibility and the variation at a single site. -/
+/-
+Manuscript, Section 2
+
+\begin{equation}\label{eq:energy}
+ \energy(u)=\sum_{i\in\Z}
+ \left[\frac d2(u_{i+1}-u_i)^2+V(u_i)\right],\qquad
+ V(s)=\frac14s^2(1-s)^2,\qquad V'(s)=-g(s;1/2).
+\end{equation}
+
+For a sequence $u$ with finite energy $\energy(u)<\infty$ and a finitely supported perturbation
+$\eta:\Z\to\R$, the first variation is
+\begin{equation}\label{eq:first-variation}
+ \left.\frac{d}{dt}\energy(u+t\eta)\right|_{t=0}
+ =\sum_{i\in\Z}
+ \big[d(2u_i-u_{i-1}-u_{i+1})-g(u_i;1/2)\big]\eta_i.
+\end{equation}
+At an energy minimum this vanishes for every such $\eta$. Taking
+$\eta=e^{(i)}$ at each site $i$, we recover \eqref{eq:stationary}
+at $a=1/2$.
+
+The admissible class for the minimization is
+\[
+ \mathcal{A}=\left\{u:\Z\to\R:
+ \lim_{i\to-\infty}u_i=0,\quad
+ \lim_{i\to+\infty}u_i=1,\quad \energy(u)<\infty\right\}.
+\]
+We call $u\in\mathcal{A}$ a \emph{minimizing front} if
+$\energy(u)\leq\energy(v)$ for every $v\in\mathcal{A}$. Note that sequences $v\in\mathcal{A}$ need not be stationary or monotone, or even take values in $[0,1]$.
+-/
 
 theorem balanced_well (s : ℝ) :
     balancedWell s = s^2 * (1-s)^2 / 4 ∧
@@ -32,8 +60,8 @@ theorem finite_energy {d : ℝ} (hd : 0 < d) (u : ℤ → ℝ) :
       using ENNReal.summable_toReal h
   · exact fun h => h.tsum_ofReal_ne_top
 
-/-- Membership in the admissible class requires the two limits and finite
-    energy. No range, monotonicity or stationarity restriction is imposed. -/
+/-- Lean combines the end limits with IsActionMinimizer to express
+    minimization over the admissible class 𝒜. -/
 theorem minimizing_front {d : ℝ} (hd : 0 < d) (u : ℤ → ℝ) :
     let A := {v : ℤ → ℝ | Tendsto v atBot (nhds 0) ∧ Tendsto v atTop (nhds 1) ∧
       balancedAction d v ≠ ⊤}

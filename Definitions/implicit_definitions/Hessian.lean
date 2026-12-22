@@ -7,7 +7,28 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice
 
-/- Section 5. Sequence space, discrete derivatives and linearization. -/
+/-
+Manuscript, Section 5
+
+The linear part of $\mathcal G(w;0)$ at $w=0$ is $Hw$, where
+\[
+ H=D_w\mathcal G(0;0)=-d\Delta_\Z+V''(u^*).
+\]
+Thus $H$ is the Hessian of $\renergy(\cdot;0)$ at the minimum.
+
+The operator
+$H_0=-d\Delta_\Z+\tfrac12 I$ satisfies
+\[
+ \langle H_0v,v\rangle
+ =d\sum_{i\in\Z}(v_{i+1}-v_i)^2+\tfrac12\|v\|_2^2
+\]
+and is therefore invertible.
+
+For $u,v\in K$, the recurrence $Hu=Hv=0$ implies that the discrete Wronskian is constant
+\[
+ W_i:=u_iv_{i+1}-u_{i+1}v_i=W_{i-1}.
+\]
+-/
 
 theorem lattice_norm (x : LatticeL2) :
     ‖x‖^2 = ∑' i : ℤ, (x i)^2 := lattice_l2_norm_sq x

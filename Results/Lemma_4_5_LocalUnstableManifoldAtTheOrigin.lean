@@ -4,13 +4,13 @@ Manuscript label: lem:local-unstable
 
 \begin{lemma}[Local unstable manifold at the origin]\label{lem:local-unstable}
 There exists $0<\varepsilon\leq1/8$ such that for each
-$\alpha\in(-\varepsilon,\varepsilon)$ there is a unique sequence
+$\nu\in(-\varepsilon,\varepsilon)$ there is a unique sequence
 $(v_i)_{i\leq0}$ in $[-1/8,1/8]$ solving
-\eqref{eq:stationary} at balance for $i\leq-1$ with $v_0=\alpha$
+\eqref{eq:stationary} at $a = 1/2$ for $i\leq-1$ with $v_0=\nu$
 and $v_i\to0$ as $i\to-\infty$. It is given by
 \[
- v_{-i}=Q(\rho^i\psi(\alpha))\quad(i\geq0),\qquad
- (v_{-1},v_0)=T(\psi(\alpha)).
+ (v_{-1},v_0)=T(\psi(\nu)),\qquad v_{-i}=Q(\rho^i\psi(\nu)),\quad i\geq0
+ .
 \]
 \end{lemma}
 -/

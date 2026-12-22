@@ -6,8 +6,30 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice Pinning.Series
 
-/- Section 4.1. Lean stores the coefficients before the alternating signs
-    are inserted. The multiplier in its recurrence is the reciprocal of βₖ. -/
+/-
+Manuscript, Section 4.1
+
+\begin{equation}\label{eq:power:series}
+ Q(t)=\sum_{k\geq1}q_k t^k,\qquad q_1=1,\quad t\in\C.
+\end{equation}
+
+Matching coefficients in the second component of $F T(t)=T(\rho^{-1}t)$
+and using \eqref{eq:parameters}, we obtain
+\begin{equation}\label{eq:recurrence}
+ q_k=\beta_k\left([q^3]_k-\frac32[q^2]_k\right),\qquad
+ \beta_k=\frac{2(\cosh\delta-1)}{\cosh(k\delta)-\cosh\delta}>0,
+ \qquad k\geq2,
+\end{equation}
+where
+\[
+ [q^m]_k:=[t^k]Q(t)^m
+ =\sum_{\substack{j_1,\ldots,j_m\geq1\\j_1+\cdots+j_m=k}}
+ q_{j_1}\cdots q_{j_m}.
+\]
+
+Lean stores the coefficients before inserting the alternating signs.
+For k ≥ 2, multiplier is the reciprocal of βₖ.
+-/
 
 theorem power_series (h : ℝ) (t : ℂ) :
     canonicalQ h t =

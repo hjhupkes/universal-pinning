@@ -7,10 +7,9 @@ Suppose $S,T:\R\to\R^2$ are continuous and satisfy
 \eqref{eq:pathway-dynamics}. Then for all $s,t\in\R$,
 \[
  F^i S(s)\longrightarrow(1,1),\qquad
- F^{-i}T(t)\longrightarrow(0,0)\qquad(i\to\infty).
+ F^{-i}T(t)\longrightarrow(0,0)\qquad\text{as }i\to\infty.
 \]
-Each intersection $p_0=S(s_0)=T(t_0)$ determines a unique solution
-of \eqref{eq:stationary} at balance with limits \eqref{eq:int:limits}.
+Each intersection $p_0=S(s_0)=T(t_0)$ generates a solution of \eqref{eq:stationary} with $a=1/2$ and limits \eqref{eq:int:limits}.
 Its consecutive pairs are given by
 \begin{equation}\label{eq:intersection-orbit}
  p_i=(u_{i-1},u_i)=S(\rho^i s_0)=T(\rho^{-i}t_0),\qquad i\in\Z.

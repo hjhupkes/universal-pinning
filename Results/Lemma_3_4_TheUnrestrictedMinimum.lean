@@ -3,8 +3,8 @@ Lemma 3.4. The unrestricted minimum
 Manuscript label: lem:unrestricted-min
 
 \begin{lemma}[The unrestricted minimum]\label{lem:unrestricted-min}
-If $u^*\in\mathcal M_d$ satisfies $\mathcal E_d(u^*)=m$, then
-$\mathcal E_d(u^*)\leq\mathcal E_d(v)$ for every $v\in\mathcal A_d$.
+If $u^*\in\mathcal{M}$ satisfies $\energy(u^*)=m$, then
+$\energy(u^*)\leq\energy(v)$ for every $v\in\mathcal{A}$.
 \end{lemma}
 -/
 

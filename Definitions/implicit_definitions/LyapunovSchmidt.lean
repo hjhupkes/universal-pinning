@@ -6,8 +6,27 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice
 
-/- Section 5. The kernel K, its orthogonal complement and the reduced energy.
-   In this section Q is the orthogonal projection onto Kᗮ. -/
+/-
+Manuscript, Section 5
+
+Suppose now that $K=\ker H$ is one-dimensional. Choose a unit vector  $\phi$ spanning $K$ and let $P$ be the orthogonal projection onto $K^\perp$. Writing $w=s\phi+y$ with $s\in\R$ and $y\in K^\perp$, we split the stationary equation $\mathcal G(w;\alpha)=0$ into \begin{align}
+ P\mathcal G(s\phi+y;\alpha)&=0,\label{eq:pin-range}\\
+ \langle\mathcal G(s\phi+y;\alpha),\phi\rangle&=0.\label{eq:pin-scalar}
+\end{align}
+
+Manuscript, Lemma 5.3
+
+Suppose $\dim K=1$. Near $(s,\alpha)=(0,0)$, there is an analytic map $y(s;\alpha)\in K^\perp$ with $y(0;0)=\partial_s y(0;0)=0$ that solves \eqref{eq:pin-range}. Set
+\[
+ w(s;\alpha)=s\phi+y(s;\alpha),\qquad
+ e(s;\alpha)=\renergy(w(s;\alpha);\alpha).
+\]
+Then
+\begin{equation}\label{eq:pin-reduced}
+ \mathcal G(w(s;\alpha);\alpha)=G(s;\alpha)\phi,\qquad
+ G(s;\alpha)=\partial_s e(s;\alpha).
+\end{equation}
+-/
 
 theorem kernel_projection {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
     (hu : ∀ i, 0 ≤ u i ∧ u i ≤ 1) (φ x : LatticeL2) (hφ : ‖φ‖ = 1)
@@ -22,8 +41,8 @@ theorem kernel_projection {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
     rw [Submodule.orthogonal_orthogonal]
     exact (sub_eq_zero.mp h).symm ▸ K.smul_mem (inner ℝ φ x) hk
 
-/-- The correction y belongs to the orthogonal complement of the unit kernel
-    vector. The second coordinate used in Lean is b, with balance at b = 1/2. -/
+/-- Lean evaluates y(s; α) at (s, b) with b = 1/2 + α and applies the
+    orthogonal projection P onto the orthogonal complement of K. -/
 theorem range_equation {d : ℝ} (hd : 0 < d) {u : ℤ → ℝ}
     (hu : ∀ i, 0 ≤ u i ∧ u i ≤ 1) (hs : Summable (balancedActionTerm d u))
     (hstat : ∀ i, lineResidual (1/2) d u i = 0)
@@ -47,7 +66,7 @@ theorem reduced_profile_and_energy (d : ℝ) (u : ℤ → ℝ) (φ : LatticeL2)
       scalarRelativeAction d u φ y p = relativeAction d (1/2 + α) u (s • φ + y p) :=
   ⟨rfl, rfl⟩
 
-/-- On the range equation, G is both the remaining scalar component and ∂ₛe. -/
+/-- On the range equation, G(s; α) = ∂ₛe(s; α) as in (5.5). -/
 theorem reduced_scalar (d b : ℝ) (B : RelativeActionBackground)
     {φ : LatticeL2} (hφ : ‖φ‖ = 1) (y : ℝ × ℝ → LatticeL2) (s : ℝ)
     (hy : DifferentiableAt ℝ (fun t => y (t,b)) s)

@@ -6,15 +6,45 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice
 
-/- Sections 4.2 and 4.3. Coincidence, local coordinates and tail parameters. -/
+/-
+Manuscript, Section 4.2
+
+We collect all parameters $s$ at which the curves coincide locally in the set
+\begin{equation}\label{eq:overlap-set}
+ U:=\bigcup\big\{V\subset\C\text{ open}:
+ S|_V=T\circ \hol_V\text{ for some holomorphic }\hol_V:V\to\C\big\}.
+\end{equation}
+
+Set $J=1/\hol$ on $U$ and $J=0$ elsewhere.
+
+Manuscript, Section 4.3
+
+We write $\psi$ for the local real-analytic inverse of the power series $Q$ from~\eqref{eq:power:series} at zero, which exists since $Q'(0)=q_1= 1$.
+
+\[
+ (v_{-1},v_0)=T(\psi(\nu)),\qquad v_{-i}=Q(\rho^i\psi(\nu)),\quad i\geq0
+ .
+\]
+
+\begin{equation}\label{eq:captured-tails}
+ u_{L-i}=Q(\rho^i\psi(u_L)),\qquad
+ 1-u_{R+i}=Q(\rho^i\psi(1-u_R)),\qquad i\geq0.
+\end{equation}
+
+Writing $M=R-L+1$, we obtain from \eqref{eq:core-pair}
+\[
+ S(s_j)=(u^{(j)}_R,u^{(j)}_{R+1})=T(t_j),\qquad
+ s_j=\psi(1-u^{(j)}_R),\quad t_j=\rho^{-M}\psi(u^{(j)}_L).
+\]
+-/
 
 theorem local_coincidence (S T : ℂ → ℂ × ℂ) (s t : ℂ) :
     curveGermCoincidence S T s t ↔
       ∃ H : ℂ → ℂ, AnalyticAt ℂ H s ∧ H s = t ∧ ∀ᶠ z in nhds s, S z = T (H z) :=
   Iff.rfl
 
-/-- The paper takes the union of open sets admitting a holomorphic transition.
-    Injectivity of T lets us use the transition on the entire overlap. -/
+/-- Lean uses H for the holomorphic map θ_V on V. Injectivity of T lets us
+    choose the transition θ on all of U as in Lemma 4.3. -/
 theorem overlap_domain (S T : ℂ → ℂ × ℂ) (hT : Function.Injective T) (s : ℂ) :
     s ∈ curveOverlapDomain S T ↔
       ∃ (V : Set ℂ) (H : ℂ → ℂ), IsOpen V ∧ s ∈ V ∧ AnalyticOnNhd ℂ H V ∧
@@ -34,8 +64,7 @@ theorem reciprocal_transition (U : Set ℂ) (H : ℂ → ℂ) (s : ℂ) :
     (s ∉ U → reciprocalExtension U H s = 0) := by
   constructor <;> intro h <;> simp [reciprocalExtension, h]
 
-/-- At the boundary site n = 0, the local tail formula in Lemma 4.5
-    identifies the parameter map as a local right inverse of Q. -/
+/-- At i = 0 the formula in Lemma 4.5 gives Q(ψ(ν)) = ν. -/
 theorem local_tail_inverse {d h : ℝ} (hd : 0 < d) (hh : 0 < h) (hs : h^2*d = 1) :
     ∃ ψ : ℝ → ℝ, AnalyticAt ℝ ψ 0 ∧ ψ 0 = 0 ∧
       ∀ᶠ x in nhds (0:ℝ), canonicalRealQ h (ψ x) = x := by

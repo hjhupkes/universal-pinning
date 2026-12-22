@@ -19,7 +19,7 @@
   },
   {
     "label": "prop:balanced-isolation",
-    "statement_sha256": "d3cbcf530efa171f87aab1951b9f2329ffd673f3384b9833a01d343e76dcbe23",
+    "statement_sha256": "d2f4f3c03d7e2351d83dedec03f04ffdb71c9d405874c931419ff42a742c2976",
     "status": "checked declarations",
     "declarations": [
       "Pinning.balanced_front_stationary_isolated"
@@ -28,7 +28,7 @@
   },
   {
     "label": "lem:persistence",
-    "statement_sha256": "a567d76ce3e5fb847e170aaf666d4a71ef96a9ec46ebec85dd797b18f5ddfba5",
+    "statement_sha256": "130c47a77dbf73f73db5a725cca46e513f427647835c028ed14767f24d0162fe",
     "status": "checked declarations",
     "declarations": [
       "Pinning.persistence_of_isolated_minimum"
@@ -37,7 +37,7 @@
   },
   {
     "label": "lem:normalized-min",
-    "statement_sha256": "392b97a46d46bfc82352d94cddd90ab5edd372adcc60f150b77caf3077c3b07e",
+    "statement_sha256": "3beefc4fbc03704d7ebf159717dcabde849da74dd0ffcbd01e4e2de9551297fe",
     "status": "checked declarations",
     "declarations": [
       "Pinning.normalized_minimizing_subsequence",
@@ -47,7 +47,7 @@
   },
   {
     "label": "lem:sorted-energy",
-    "statement_sha256": "18e7edd7dee1d873cf1105516e1e7a25cfcf4b7324a02fce0824aafa10f0090b",
+    "statement_sha256": "07fab225605f5e37caa5e7cd9f6ca6e98d00cec5b4c104f3ab91513dac8d20c0",
     "status": "checked declarations",
     "declarations": [
       "Pinning.sorted_segment",
@@ -64,7 +64,7 @@
   },
   {
     "label": "lem:unrestricted-min",
-    "statement_sha256": "dc979b2eacdff52b1faa29df132017e41354d90197c11ecad6901251c9d07cf8",
+    "statement_sha256": "b3e97c6c7b73a9ad618d4af60b7c435da14e7816013d2330f53c3a32dd74d1fd",
     "status": "checked declarations",
     "declarations": [
       "Pinning.normalized_minimum_unrestricted",
@@ -75,7 +75,7 @@
   },
   {
     "label": "lem:curve-dynamics",
-    "statement_sha256": "47ae6b34b3bf9b6cdbc4dba7ee562e987f4c39e72e18caa6d3a957e9eaef8149",
+    "statement_sha256": "84476247ce23e1dc91a4881db681ab72f4c8944fc998c460d30909343934a931",
     "status": "checked declarations",
     "declarations": [
       "Pinning.orbit_unique",
@@ -89,8 +89,8 @@
     "file": "Results/Lemma_4_1_DynamicsOnTheStableAndUnstableCurves.lean"
   },
   {
-    "label": "prop:entire-curves",
-    "statement_sha256": "7a5950eb7615a6906d0bd47bb45278320fb62d2a7a25f5a3dbdbe6be1522b828",
+    "label": "lem:entire-curves",
+    "statement_sha256": "eca4232111da3e7b3722a621d5f518c350ee7d8f888169d7d185a64100790d3b",
     "status": "checked declarations",
     "declarations": [
       "Pinning.canonical_q_entire",
@@ -111,7 +111,7 @@
   },
   {
     "label": "lem:local-coincidence",
-    "statement_sha256": "87bc7e46d4aa6c87b7576371d47cd30ad917aa0c57461eed7e57f9023de4744f",
+    "statement_sha256": "7b9252dac460a4f623ae4e00cdb505c38c99bc41458c4ca36d4bf1d7b7239bb8",
     "status": "checked declarations",
     "declarations": [
       "Pinning.curve_overlap_domain_open",
@@ -129,7 +129,7 @@
   },
   {
     "label": "thm:balanced-no-common",
-    "statement_sha256": "49f423271ca9a33133f03c1cdd064a34320840c38321aaa85b819deae04eaa7b",
+    "statement_sha256": "d7a194869112a1e7244a5bab194feda4bd1c8bc345f5b9073f4c7e6a9ddea7fc",
     "status": "checked declarations",
     "declarations": [
       "Pinning.balanced_separatrices_no_common_germ"
@@ -138,7 +138,7 @@
   },
   {
     "label": "lem:local-unstable",
-    "statement_sha256": "0dee9701496b0638e0eaa02e53693f8fdcddb05345afa4f29aa6ac020ef94632",
+    "statement_sha256": "c032854d88257e8314ff9bde1bdbba7b1456289fe063b1a1827c41bf9cf597e1",
     "status": "checked declarations",
     "declarations": [
       "Pinning.local_tail_existence_uniqueness",
@@ -151,7 +151,7 @@
   },
   {
     "label": "lem:tail-intersection",
-    "statement_sha256": "af04b328fb6d556cafd211754b05931a74d5260f648eea18d52c3a1609049e00",
+    "statement_sha256": "dc0df30ff438ea1c95141389d7024382d9d67b283d545c24ed82a6a7aca61d82",
     "status": "checked declarations",
     "declarations": [
       "Pinning.arbitrary_tail_cutoffs"
@@ -160,7 +160,7 @@
   },
   {
     "label": "lem:accumulation",
-    "statement_sha256": "0924e33d6715d009456926963e79176394f0d4dea863f2b39c0a663085672dd5",
+    "statement_sha256": "08d139c297def2c44e9cc8bb58473ef08ddefb7690bbb402d034cc71434d0fec",
     "status": "checked declarations",
     "declarations": [
       "Pinning.accumulating_stationary_germ"
@@ -169,7 +169,7 @@
   },
   {
     "label": "lem:pin-hessian",
-    "statement_sha256": "0c109a95356d8a2fdb881264b037699dd4b70f00031d34acd759ad99b46fcfbe",
+    "statement_sha256": "90f5752bcde862a5987085566240a8750dad3a14ad7122d5573090ab4c905eb0",
     "status": "checked declarations",
     "declarations": [
       "Pinning.hessian_for_end_limits",
@@ -179,7 +179,7 @@
   },
   {
     "label": "lem:pin-trivial",
-    "statement_sha256": "349d9e2c9a02eddad43b830fcd5c9ae6c8067c1d44ee14d5f34f2552adbf9e9d",
+    "statement_sha256": "28ef3e0dd1d7ef9032fb0f27495991d68bdea17326fbc06982e3e86c4367c1cf",
     "status": "checked declarations",
     "declarations": [
       "Pinning.Lattice.analytic_implicit_branch",
@@ -190,7 +190,7 @@
   },
   {
     "label": "lem:pin-reduction",
-    "statement_sha256": "a1209619ac1f22dcaf2cd0ede7e71744fdc42e8589254f78715165e90c62f864",
+    "statement_sha256": "095dec85788e72a9e48ba975542298f32a4cf7d234e3807b3dc8756f8e4447b3",
     "status": "checked declarations",
     "declarations": [
       "Pinning.Lattice.balanced_projected_analytic_reduction",
@@ -204,7 +204,7 @@
   },
   {
     "label": "lem:pin-nearby",
-    "statement_sha256": "bb14ce0d6e105d71c2229bbcc9aafc9a9036302dc1c0ee73e23bdee502c5fab0",
+    "statement_sha256": "804a31ab4a027c422d7484aa2adbaf95bd7a57d43bff595f65ed9fb3da9c18e3",
     "status": "checked declarations",
     "declarations": [
       "Pinning.Lattice.scalar_relative_action_nonconstant_of_isolation",
@@ -214,7 +214,7 @@
   },
   {
     "label": "lem:pin-increase",
-    "statement_sha256": "43de7d8eaedc913f5b355dd4d56a252a0873b2f6aa2f2220705828f8cb7af094",
+    "statement_sha256": "43da81fb495a02a86895f6b3541ed36a5b51165aa81146ff022d43c53742077b",
     "status": "checked declarations",
     "declarations": [
       "Pinning.nearby_increasing_front"
@@ -223,7 +223,7 @@
   },
   {
     "label": "thm:ushiki",
-    "statement_sha256": "a1042fb21d23ee6e2ffb82728aedee795a5e05a5af6983355de8d3d2c78f2be5",
+    "statement_sha256": "a981863045c747add436bbcce47ca502772f6474bd5a459e8b6f788806fa6c54",
     "status": "external theorem",
     "declarations": []
   }

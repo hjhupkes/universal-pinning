@@ -6,8 +6,23 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice Pinning.Series
 
-/- Appendix A. These checks concern the paper's particular map and curves.
-   The general theorem of Ushiki is an external result. -/
+/-
+Manuscript, Appendix A
+
+A map $F:\C^2\to\C^2$ is \emph{holomorphic} if near each point both
+components admit convergent power series in the two complex variables.
+It is a \emph{biholomorphic automorphism} if, in addition, it is
+bijective and its inverse is holomorphic. A fixed point $p$ of $F$
+is a \emph{hyperbolic saddle} if the eigenvalues of $DF(p)$ satisfy
+$0<|\lambda_s|<1<|\lambda_u|$. Its stable and unstable separatrices
+are the one-dimensional complex invariant curves whose points tend to
+$p$ under forward and backward iteration, respectively. Two separatrices
+share a \emph{nonconstant analytic arc} if both contain the image of
+a nonconstant holomorphic map from an open disk in $\C$ into $\C^2$.
+
+Lean checks the particular map and curves in Section 4. Ushiki's general
+theorem is an external result.
+-/
 
 theorem biholomorphic_map (h : ℂ) :
     let F := spatialMap (1/2) h
@@ -52,8 +67,7 @@ theorem separatrix_limits {h : ℝ} (hh : 0 < h) (s t : ℂ) :
   exact ⟨limit _ _ (stable_one_entire hh).continuous (stable_one_equivariance hh) s,
     limit _ _ (unstable_zero_entire hh).continuous (unstable_zero_inverse_equivariance hh) t⟩
 
-/-- In local parameter coordinates, coincidence on a disk would give the
-    analytic reparametrization excluded in Section 4. -/
+/-- Lemma 4.4 excludes local coincidence of the particular curves S and T. -/
 theorem no_local_overlap {h : ℝ} (hh : 0 < h) (s : ℂ) :
     s ∉ curveOverlapDomain (stableOne h) (unstableZero h) := by
   rintro ⟨t, ht⟩

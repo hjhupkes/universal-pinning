@@ -1,3 +1,15 @@
+/-
+Definition 2.2. Stationary isolation
+Manuscript label: def:stationary-isolation
+
+\begin{definition}[Stationary isolation]\label{def:stationary-isolation}
+Fix $(a,d)\in\Omega$. A front $u$ solving
+\eqref{eq:stationary} is \emph{isolated in $u+\ell^2$} if there is
+$r>0$ such that every $w\in\ell^2$ with $\|w\|_2<r$ for which
+$u+w$ solves \eqref{eq:stationary} at the same parameter pair $(a,d)$ satisfies $w=0$.
+\end{definition}
+-/
+
 import Pinning.PinningAudit
 import Pinning.IncreasingFrontPersistence
 
@@ -6,16 +18,15 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice
 
-/-- Definition 2.2 at balance. Stationarity of the reference profile is a
-    separate hypothesis in the paper. No order assumption is made on u+w. -/
+/-- Lean specializes the isolation condition to a = 1/2. The hypothesis that u
+    is a stationary front is supplied separately. -/
 theorem stationary_isolation (d : ℝ) (u : ℤ → ℝ) :
     StationaryIsolated d u ↔
       ∃ r : ℝ, 0 < r ∧ ∀ w : LatticeL2, ‖w‖ < r →
         (∀ i, lineResidual (1/2) d (fun j => u j + w j) i = 0) → w = 0 :=
   Iff.rfl
 
-/-- At arbitrary a, the planar isolation criterion gives the same implication
-    for perturbations at the unchanged parameter pair (a,d). -/
+/-- The planar criterion proves the isolation condition at the same parameter pair (a,d). -/
 theorem stationary_isolation_at_parameter {a d : ℝ} (hd : 0 < d)
     {u : ℤ → ℝ} (hu : ∀ i, lineResidual a d u i = 0) (j : ℤ)
     (S : Set (ℝ × ℝ)) {ρ r : ℝ} (hρ : 0 < ρ) (hr : 0 < r)

@@ -6,7 +6,37 @@ namespace Pinning.DefinitionChecks
 
 open Filter Pinning.Lattice
 
-/- Section 3. The compact crossing class and its finite-energy members. -/
+/-
+Manuscript, Section 3
+
+We thus
+minimize $\energy(u)$ first in the class of anchored connections
+\[
+ \mathcal{M}=\{u\in\mathcal{A}:
+  0\leq u_i\leq u_{i+1}\leq1\ \text{for all }i\in\Z,\quad
+  u_0\leq1/2\leq u_1\}.
+\]
+
+For the energy $\energy$ in \eqref{eq:energy}, set
+\[
+ m:=\inf_{u\in\mathcal{M}}\energy(u).
+\]
+The Heaviside step sequence $u_i=0$ for $i\leq0$ and $u_i=1$ for $i\geq1$ belongs to
+$\mathcal{M}$ and has energy $d/2$, so $0\leq m\leq d/2$.
+A \emph{minimizing sequence for $\energy$ on $\mathcal{M}$}
+is a sequence $(u^{(j)})_{j\in\N}$ in $\mathcal{M}$ for which
+$\energy(u^{(j)})\to m$ as $j\to\infty$.
+
+For any competitor $v\in\mathcal{A}$, let $\tilde v:\Z\to[0,1]$ be its
+coordinatewise projection onto $[0,1]$
+\begin{equation}\label{eq:v:projection}
+    \tilde{v}_i=\begin{cases}
+    0 & \text{if } v_i<0,\\
+    v_i & \text{if } 0\leq v_i\leq 1,\\
+    1 & \text{if } v_i>1.
+\end{cases}
+\end{equation}
+-/
 
 theorem crossing_class (u : ℤ → ℝ) :
     OrderedBalancedCrossing u ↔
@@ -18,8 +48,8 @@ theorem crossing_class (u : ℤ → ℝ) :
     exact ⟨fun i => ⟨(hb i).1, (hb i).2.1.trans (hb i).2.2⟩,
       monotone_int_of_le_succ (fun i => (hb i).2.1), hc⟩
 
-/-- Adding finite energy to the closed crossing conditions gives M_d,
-    including both limits required by the admissible class. -/
+/-- OrderedBalancedCrossing and finite energy give membership in 𝓜,
+    including both limits required by 𝒜. -/
 theorem admissible_crossing {d : ℝ} (hd : 0 < d) (u : ℤ → ℝ) :
     (OrderedBalancedCrossing u ∧ Summable (balancedActionTerm d u)) ↔
       Tendsto u atBot (nhds 0) ∧ Tendsto u atTop (nhds 1) ∧
@@ -38,7 +68,7 @@ theorem heaviside_step (d : ℝ) :
       balancedAction d balancedStep = ENNReal.ofReal (d/2) :=
   ⟨fun _ => rfl, balanced_step_crossing, balanced_step_energy d⟩
 
-/-- Use the infimum over M_d itself as the lower bound in Lemma 3.1. -/
+/-- The infimum m over 𝓜 supplies the lower bound in Lemma 3.1. -/
 theorem minimizing_sequence {d : ℝ} (hd : 0 < d) (v : ℕ → ℤ → ℝ) :
     let M := {u | OrderedBalancedCrossing u ∧ Summable (balancedActionTerm d u)}
     let m := sInf (balancedAction d '' M)
