@@ -1,5 +1,7 @@
 # Universal pinning for the cubic lattice Nagumo equation
 
+[Read the paper (PDF)](paper/paper_pinning.pdf)
+
 This Lean project verifies that the pinning interval of the homogeneous cubic lattice Nagumo equation has positive width around the balanced parameter for every positive diffusion coefficient. The proof constructs a balanced action minimizer, proves stationary isolation, and continues an isolated minimum to nearby parameters.
 
 ## Results
